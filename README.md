@@ -26,6 +26,7 @@ python3 -m http.server 8000
 | --- | --- |
 | `index.html` | 화면 (사이드바 목차, 프롬프트 카드, 복사 기능) |
 | `prompts.js` | 교안(`261025_프롬프트만(HTML작성용).pptx`)에서 뽑은 프롬프트 데이터 (본편 12화 + 실전 11개, 94개 프롬프트 + 기본정보 블록. 교안에서 1/2·2/2로 나뉜 실전10 이메일 프롬프트는 하나로 합침) |
+| `custom/child-center.html` | 맞춤형 › 지역아동센터 업무용 프롬프트 모음 (독립 페이지, 목차에서 열면 본문 안에 표시. 새 맞춤형 페이지는 `custom/`에 넣고 `index.html`의 `CUSTOM` 목록에 한 줄 추가) |
 | `tools/build_data.py` | PPTX 교안에서 `prompts.js`를 다시 만드는 스크립트 |
 
 교안 PPTX를 고쳤다면 다음 명령으로 데이터를 다시 만듭니다 (`pip install python-pptx` 필요).

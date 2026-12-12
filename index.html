@@ -160,6 +160,8 @@
   .goals { margin: 0 0 22px; background: #142030; border: 1px solid var(--line); border-radius: 10px; padding: 12px 16px; color: #c4ceda; font-size: 14px; }
   .goals b { color: var(--accent); font-size: 12.5px; letter-spacing: 1px; display: block; margin-bottom: 4px; }
   .goals ul { margin: 0; padding-left: 18px; }
+  .page-frame { display: block; width: 100%; height: calc(100vh - 150px); min-height: 520px; border: 0; border-radius: 12px; background: #F5F4EE; margin-top: 14px; }
+  .page-open { color: var(--accent); font-size: 13px; text-decoration: none; }
   .grid a em { display: block; font-style: normal; color: #c4ceda; font-size: 13px; margin-top: 6px; line-height: 1.5; }
 
   #menu { display: none; }
@@ -208,6 +210,15 @@
   const ICON_COPY = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15H4a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v1"/></svg>';
   const ICON_RESET = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg>';
 
+  // 맞춤형: 따로 만든 HTML 페이지 (custom/ 폴더)
+  const CUSTOM = [
+    { title: '지역아동센터', items: [
+      { slug: 'child-center', file: 'custom/child-center.html', title: '지역아동센터 업무용 프롬프트 모음', sub: '회의록·공문·결과보고서부터 정산 계산기·현황판까지, 센터 업무용 아티팩트 프롬프트 15개',
+        keys: '운영위원회 회의록 공문 기안문 프로그램 결과보고서 물품구매 견적비교표 지도점검 평가 체크리스트 신규 종사자 봉사자 온보딩 공문 접수 처리 대장 연간 행사 캘린더 급식비 식재료 계산기 보조금 집행 정산 월간 운영실적 대시보드 아동 출결 현황판 사례관리 사업계획 타임라인 SWOT' },
+    ] },
+  ];
+  const customItems = CUSTOM.flatMap((g, gi) => g.items.map((it, ii) => ({ g, gi, it, ii })));
+
   // 순서대로 펼친 목록
   const flat = [];
   DATA.forEach((ch, ci) => ch.items.forEach((it, ii) => flat.push({ ch, ci, it, ii })));
@@ -237,13 +248,27 @@
         <button type="button">${ICON_DIR}<span>${esc(ch.title)}</span><span class="arrow">▾</span></button>
         <ul>${items.map(({ it, ii }) => `<li><a href="#/${it.id}" class="${it.id === cur ? 'active' : ''}">${ICON_DOC}<span>${ii + 1}. ${esc(it.title)}</span></a></li>`).join('')}</ul>
       </div>`;
-    }).join('') || '<p style="padding:12px 18px;color:var(--muted)">검색 결과가 없습니다.</p>';
+    }).join('') + renderCustomNav(q) || '<p style="padding:12px 18px;color:var(--muted)">검색 결과가 없습니다.</p>';
+  }
+  function renderCustomNav(q) {
+    const cur = currentSlug();
+    const html = CUSTOM.map((g, gi) => {
+      const items = g.items.map((it, ii) => ({ it, ii })).filter(x => !q || (g.title + ' ' + x.it.title + ' ' + x.it.sub + ' ' + (x.it.keys || '')).toLowerCase().includes(q));
+      if (q && !items.length) return '';
+      const key = 'c' + gi;
+      const closed = !q && !g.items.some(it => it.slug === cur) && !openChaps.has(key);
+      return `<div class="chap${closed ? ' closed' : ''}" data-ci="${key}">
+        <button type="button">${ICON_DIR}<span>${esc(g.title)}</span><span class="arrow">▾</span></button>
+        <ul>${items.map(({ it, ii }) => `<li><a href="#/page/${it.slug}" class="${it.slug === cur ? 'active' : ''}">${ICON_DOC}<span>${ii + 1}. ${esc(it.title)}</span></a></li>`).join('')}</ul>
+      </div>`;
+    }).join('');
+    return html ? `<div class="navsec">맞춤형</div>${html}` : '';
   }
   const openChaps = new Set();
   nav.addEventListener('click', e => {
     const b = e.target.closest('.chap > button');
     if (b) {
-      const box = b.parentElement, ci = +box.dataset.ci;
+      const box = b.parentElement, ci = /^\d+$/.test(box.dataset.ci) ? +box.dataset.ci : box.dataset.ci;
       box.classList.toggle('closed');
       box.classList.contains('closed') ? openChaps.delete(ci) : openChaps.add(ci);
     }
@@ -256,6 +281,7 @@
 
   // ── 본문
   const view = document.getElementById('view');
+  function currentSlug() { const m = location.hash.match(/^#\/page\/([\w-]+)/); return m ? m[1] : null; }
   function currentId() { const m = location.hash.match(/^#\/(\d+)/); return m ? +m[1] : null; }
 
   function renderLine(it, line, key) {
@@ -284,7 +310,9 @@
       <h2>본편 12화</h2>
       <div class="grid">${DATA.filter(ch => !isPractice(ch)).map(card).join('')}</div>
       <h2>실전 Tip</h2>
-      <div class="grid">${DATA.filter(isPractice).map(card).join('')}</div>`;
+      <div class="grid">${DATA.filter(isPractice).map(card).join('')}</div>
+      <h2>맞춤형</h2>
+      <div class="grid">${customItems.map(({ g, it }) => `<a href="#/page/${it.slug}"><b>${esc(it.title)}</b><span>${esc(g.title)}</span><em>${esc(it.sub)}</em></a>`).join('')}</div>`;
   }
 
   function renderItem(idx) {
@@ -317,6 +345,16 @@
         ${prev ? `<a href="#/${prev.it.id}"><small>← 이전</small>${esc(prev.it.title)}</a>` : '<span style="flex:1"></span>'}
         ${next ? `<a class="next" href="#/${next.it.id}"><small>다음 →</small>${esc(next.it.title)}</a>` : '<span style="flex:1"></span>'}
       </div>`;
+  }
+
+  function renderPage(x) {
+    const { g, it, ii } = x;
+    document.title = it.title + ' · 보고서 리터러시';
+    view.innerHTML = `
+      <div class="crumb">맞춤형 · ${esc(g.title)} · ${ii + 1}/${g.items.length} · <a class="page-open" href="${it.file}" target="_blank" rel="noopener">새 창으로 열기 ↗</a></div>
+      <h1>${esc(it.title)}</h1>
+      <p class="sub">${esc(it.sub)}</p>
+      <iframe class="page-frame" src="${it.file}" title="${esc(it.title)}" allow="clipboard-write"></iframe>`;
   }
 
   function buildText(it) {
@@ -367,7 +405,8 @@
 
   function route() {
     const id = currentId();
-    if (id != null && byId[id] != null) renderItem(byId[id]); else renderHome();
+    const page = customItems.find(x => x.it.slug === currentSlug());
+    if (page) renderPage(page); else if (id != null && byId[id] != null) renderItem(byId[id]); else renderHome();
     renderNav(qInput.value);
     document.getElementById('main').scrollTop = 0; window.scrollTo(0, 0);
     const a = nav.querySelector('a.active');

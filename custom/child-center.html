@@ -1,0 +1,697 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>환여지역아동센터 업무용 아티팩트 프롬프트 모음</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" />
+  <style>
+    :root {
+      /* 기본 톤: 따뜻한 크림 + 테라코타 */
+      --accent: #C96442;
+      --accent-strong: #A9502F;
+      --accent-soft: #F3E3DA;
+      --bg-base: #F5F4EE;
+      --bg-elevated: #FFFFFF;
+      --bg-subtle: #FAF9F5;
+      --bg-code: #F7F5EF;
+      --text-primary: #1F1E1B;
+      --text-secondary: #3D3A35;
+      --text-tertiary: #7A766D;
+      --border-default: #E6E2D8;
+      --border-strong: #D3CDBF;
+      --radius-md: 10px;
+      --radius-lg: 16px;
+      --radius-full: 9999px;
+      --shadow: 0 1px 2px rgba(31, 30, 27, .04), 0 4px 16px rgba(31, 30, 27, .04);
+
+      /* syntax (밝은 배경용) */
+      --syn-kw: #2F5BB7;
+      --syn-str: #A6501F;
+      --syn-cm: #6F7B63;
+      --syn-num: #8A4FB0;
+      --syn-text: #2A2824;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html,
+    body {
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      scroll-padding-top: 84px;
+    }
+
+    body {
+      font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      background: var(--bg-base);
+      color: var(--text-primary);
+      min-height: 100vh;
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .wrap {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 40px 20px 72px;
+    }
+
+    /* ── Header ───────────────────────────── */
+    .topbar {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+      margin-bottom: 24px;
+      flex-wrap: wrap;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .mark {
+      width: 44px;
+      height: 44px;
+      flex: none;
+      border-radius: 12px;
+      background: var(--accent);
+      color: #fff;
+      display: grid;
+      place-items: center;
+      font: 700 15px/1 'JetBrains Mono', monospace;
+      letter-spacing: -.02em;
+    }
+
+    .title h1 {
+      margin: 0;
+      font-family: 'Noto Serif KR', Georgia, serif;
+      font-size: 28px;
+      font-weight: 600;
+      letter-spacing: -0.02em;
+      line-height: 1.25;
+    }
+
+    .title .sub {
+      font-size: 13.5px;
+      color: var(--text-tertiary);
+      margin-top: 4px;
+    }
+
+    .topbar .spacer {
+      flex: 1;
+    }
+
+    .period {
+      font-size: 13px;
+      color: var(--text-secondary);
+      background: var(--bg-elevated);
+      border: 1px solid var(--border-default);
+      border-radius: var(--radius-full);
+      padding: 7px 15px;
+      white-space: nowrap;
+    }
+
+    .period b {
+      color: var(--accent);
+      font-weight: 700;
+    }
+
+    /* ── TOC ──────────────────────────────── */
+    .toc {
+      position: sticky;
+      top: 12px;
+      z-index: 10;
+      display: flex;
+      gap: 6px;
+      overflow-x: auto;
+      background: rgba(250, 249, 245, .92);
+      backdrop-filter: blur(10px);
+      border: 1px solid var(--border-default);
+      border-radius: var(--radius-full);
+      padding: 6px;
+      margin-bottom: 28px;
+      box-shadow: var(--shadow);
+      scrollbar-width: none;
+    }
+
+    .toc::-webkit-scrollbar {
+      display: none;
+    }
+
+    .toc a {
+      flex: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      font-size: 13.5px;
+      font-weight: 500;
+      color: var(--text-secondary);
+      text-decoration: none;
+      border-radius: var(--radius-full);
+      padding: 8px 14px;
+      transition: .2s;
+      white-space: nowrap;
+    }
+
+    .toc a b {
+      color: var(--text-tertiary);
+      font-weight: 600;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .toc a:hover {
+      background: #EFEDE5;
+      color: var(--text-primary);
+    }
+
+    .toc a.on {
+      background: var(--accent-soft);
+      color: var(--accent-strong);
+    }
+
+    .toc a.on b {
+      color: var(--accent);
+    }
+
+    /* ── Example card ─────────────────────── */
+    .card {
+      background: var(--bg-elevated);
+      border: 1px solid var(--border-default);
+      border-radius: var(--radius-lg);
+      padding: 26px;
+      margin-bottom: 24px;
+      box-shadow: var(--shadow);
+    }
+
+    .ex-head {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 18px;
+    }
+
+    .ex-head .num {
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: .03em;
+      color: var(--accent-strong);
+      background: var(--accent-soft);
+      border-radius: var(--radius-full);
+      padding: 4px 11px;
+    }
+
+    .ex-head h2 {
+      margin: 0;
+      font-family: 'Noto Serif KR', Georgia, serif;
+      font-size: 21px;
+      font-weight: 600;
+      letter-spacing: -0.015em;
+    }
+
+    .ex-head .tag {
+      font-size: 12px;
+      color: var(--text-tertiary);
+      border: 1px solid var(--border-default);
+      border-radius: var(--radius-full);
+      padding: 3px 10px;
+    }
+
+    .block {
+      border: 1px solid var(--border-default);
+      border-radius: var(--radius-md);
+      overflow: hidden;
+    }
+
+    .block+.block {
+      margin-top: 16px;
+    }
+
+    .bar {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      background: var(--bg-subtle);
+      border-bottom: 1px solid var(--border-default);
+      padding: 8px 10px 8px 14px;
+    }
+
+    .lbl {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: .06em;
+      border-radius: 6px;
+      padding: 3px 8px;
+    }
+
+    .lbl.p {
+      color: #4B6B3C;
+      background: #E7EEDD;
+    }
+
+    .lbl.c {
+      color: var(--syn-kw);
+      background: #E3EAF7;
+    }
+
+    .lbl.cl {
+      color: var(--accent-strong);
+      background: var(--accent-soft);
+    }
+
+    .lbl.g {
+      color: #6B5A2E;
+      background: #F1E9D2;
+    }
+
+    .desc {
+      margin: -6px 0 16px;
+      font-size: 14.5px;
+      color: var(--text-secondary);
+      word-break: keep-all;
+    }
+
+    .part {
+      margin: 40px 4px 16px;
+      padding-bottom: 12px;
+      border-bottom: 2px solid var(--border-strong);
+    }
+
+    .part:first-of-type {
+      margin-top: 8px;
+    }
+
+    .part span {
+      font: 700 12px/1 'JetBrains Mono', monospace;
+      letter-spacing: .08em;
+      color: var(--accent);
+    }
+
+    .part h3 {
+      margin: 6px 0 4px;
+      font-family: 'Noto Serif KR', Georgia, serif;
+      font-size: 23px;
+      font-weight: 600;
+      letter-spacing: -0.015em;
+    }
+
+    .part p {
+      margin: 0;
+      font-size: 14.5px;
+      color: var(--text-tertiary);
+      word-break: keep-all;
+    }
+
+    .meta {
+      font-size: 12.5px;
+      color: var(--text-tertiary);
+      flex: 1;
+    }
+
+    .copy {
+      font: 600 12.5px/1 'Pretendard', sans-serif;
+      border: 1px solid var(--border-strong);
+      background: var(--bg-elevated);
+      color: var(--text-secondary);
+      border-radius: 8px;
+      padding: 7px 13px;
+      cursor: pointer;
+      transition: .2s;
+    }
+
+    .copy:hover {
+      border-color: var(--accent);
+      color: var(--accent-strong);
+    }
+
+    .copy.done {
+      border-color: #4B8A55;
+      color: #3E7A48;
+      background: #EEF5EC;
+    }
+
+    pre {
+      margin: 0;
+    }
+
+    .prompt {
+      font: 400 14.5px/1.8 'Pretendard', sans-serif;
+      color: var(--text-secondary);
+      white-space: pre-wrap;
+      word-break: keep-all;
+      overflow-wrap: anywhere;
+      padding: 16px 18px;
+      background: var(--bg-elevated);
+      max-height: 340px;
+      overflow-y: auto;
+    }
+
+    /* 코드: 길면 세로 스크롤바 */
+    .code {
+      background: var(--bg-code);
+      max-height: 480px;
+      overflow: auto;
+      padding: 14px 0;
+      font: 400 13.5px/1.75 'JetBrains Mono', 'D2Coding', 'Consolas', 'Pretendard', monospace;
+      counter-reset: ln;
+      tab-size: 4;
+    }
+
+    .code code {
+      display: inline-block;
+      min-width: 100%;
+    }
+
+    .code .ln {
+      display: block;
+      white-space: pre;
+      padding: 0 20px 0 0;
+      color: var(--syn-text);
+    }
+
+    .code .ln::before {
+      counter-increment: ln;
+      content: counter(ln);
+      display: inline-block;
+      width: 3.2em;
+      padding-right: 1.1em;
+      margin-right: 1em;
+      text-align: right;
+      color: #B4AEA2;
+      border-right: 1px solid var(--border-default);
+      user-select: none;
+    }
+
+    .code .ln:hover {
+      background: rgba(201, 100, 66, .06);
+    }
+
+    .k {
+      color: var(--syn-kw);
+      font-weight: 500;
+    }
+
+    .s {
+      color: var(--syn-str);
+    }
+
+    .cm {
+      color: var(--syn-cm);
+      font-style: italic;
+    }
+
+    .n {
+      color: var(--syn-num);
+    }
+
+    /* 스크롤바 */
+    .code::-webkit-scrollbar,
+    .prompt::-webkit-scrollbar {
+      width: 10px;
+      height: 10px;
+    }
+
+    .code::-webkit-scrollbar-track,
+    .prompt::-webkit-scrollbar-track {
+      background: transparent;
+    }
+
+    .code::-webkit-scrollbar-thumb,
+    .prompt::-webkit-scrollbar-thumb {
+      background: #D6CFC2;
+      border-radius: 10px;
+      border: 2px solid var(--bg-code);
+    }
+
+    .code::-webkit-scrollbar-thumb:hover,
+    .prompt::-webkit-scrollbar-thumb:hover {
+      background: var(--accent);
+    }
+
+    .code::-webkit-scrollbar-corner {
+      background: transparent;
+    }
+
+    .code,
+    .prompt {
+      scrollbar-color: #D6CFC2 transparent;
+    }
+
+    .foot {
+      text-align: center;
+      font-size: 13px;
+      color: var(--text-tertiary);
+      margin-top: 32px;
+    }
+
+    .foot b {
+      color: var(--accent-strong);
+    }
+
+    @media(max-width:680px) {
+      .wrap {
+        padding: 24px 16px 48px;
+      }
+
+      .title h1 {
+        font-size: 22px;
+      }
+
+      .card {
+        padding: 18px 16px;
+      }
+
+      .ex-head h2 {
+        font-size: 18px;
+      }
+
+      .prompt {
+        font-size: 14px;
+      }
+
+      .code {
+        max-height: 400px;
+        font-size: 12.5px;
+      }
+
+      .code .ln::before {
+        width: 2.6em;
+        padding-right: .8em;
+        margin-right: .7em;
+      }
+    }
+
+    @media(prefers-reduced-motion:reduce) {
+      html {
+        scroll-behavior: auto;
+      }
+
+      * {
+        animation: none !important;
+        transition: none !important;
+      }
+    }
+
+    .sub-h{margin:22px 0 10px;font-size:15.5px;font-weight:700;color:var(--text-primary);display:flex;align-items:center;gap:8px}
+    .sub-h::before{content:"";width:4px;height:16px;border-radius:2px;background:var(--accent)}
+    .card>.sub-h:first-of-type{margin-top:4px}
+    .steps{counter-reset:st;list-style:none;margin:0 0 16px;padding:0}
+    .steps li{counter-increment:st;position:relative;padding:9px 0 9px 40px;font-size:14.5px;color:var(--text-secondary);word-break:keep-all;border-bottom:1px dashed var(--border-default)}
+    .steps li:last-child{border-bottom:0}
+    .steps li::before{content:counter(st);position:absolute;left:0;top:8px;width:26px;height:26px;border-radius:50%;background:var(--accent-soft);color:var(--accent-strong);font:700 13px/26px 'Pretendard',sans-serif;text-align:center}
+    .steps+.block,.block+.steps,.note+.block,.tblwrap+.block{margin-top:16px}
+    code:not(.code code){font-family:'JetBrains Mono','D2Coding',monospace;font-size:.88em;background:var(--bg-code);border:1px solid var(--border-default);border-radius:5px;padding:1px 6px;color:var(--accent-strong)}
+    .card a,.foot a{color:var(--accent-strong);font-weight:600}
+    .note{margin:16px 0;padding:13px 16px;border-radius:var(--radius-md);font-size:14px;color:var(--text-secondary);word-break:keep-all;border:1px solid}
+    .note>b{display:block;margin-bottom:4px;font-size:13.5px}
+    .note.tip{background:#F4F1E8;border-color:#E6DFCC}.note.tip>b{color:#6B5A2E}
+    .note.warn{background:#FBEDE7;border-color:#F0D2C4}.note.warn>b{color:var(--accent-strong)}
+    .note.ok{background:#EEF5EC;border-color:#D3E5CF}.note.ok>b{color:#3E7A48}
+    .tblwrap{overflow-x:auto;margin:16px 0;border:1px solid var(--border-default);border-radius:var(--radius-md)}
+    .tbl{width:100%;border-collapse:collapse;font-size:13.8px}
+    .tbl th{background:var(--bg-subtle);text-align:left;font-weight:700;color:var(--text-primary);padding:10px 12px;border-bottom:1px solid var(--border-default);white-space:nowrap}
+    .tbl td{padding:10px 12px;border-bottom:1px solid var(--border-default);color:var(--text-secondary);word-break:keep-all;vertical-align:top}
+    .tbl tr:last-child td{border-bottom:0}
+    .flow{display:flex;align-items:stretch;gap:6px;flex-wrap:wrap;margin:4px 0 6px}
+    .flow i{align-self:center;color:var(--text-tertiary);font-style:normal}
+    .fstep{flex:1 1 120px;background:var(--bg-subtle);border:1px solid var(--border-default);border-radius:var(--radius-md);padding:12px;text-align:center}
+    .fstep b{display:inline-grid;place-items:center;width:24px;height:24px;border-radius:50%;background:var(--accent);color:#fff;font-size:12px}
+    .fstep span{display:block;font-weight:700;margin-top:6px}
+    .fstep small{display:block;color:var(--text-tertiary);font-size:12px;margin-top:2px;word-break:keep-all}
+    .small{font-size:12.5px;color:var(--text-tertiary);margin:6px 2px 0}
+    @media(max-width:680px){.flow i{display:none}.fstep{flex-basis:45%}}
+  
+    .tocwrap{position:sticky;top:0;z-index:10;margin:0 -8px 28px;padding:10px 8px 2px;background:rgba(245,244,238,.94);backdrop-filter:blur(10px)}
+    .tocwrap .toc{position:static;margin-bottom:8px}
+    .cats{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:8px}
+    .cat{font:600 13px/1 'Pretendard',sans-serif;border:1px solid var(--border-default);background:var(--bg-elevated);color:var(--text-secondary);border-radius:var(--radius-full);padding:8px 14px;cursor:pointer;transition:.2s;box-shadow:var(--shadow)}
+    .cat:hover{border-color:var(--accent)}
+    .cat.on{background:var(--accent);border-color:var(--accent);color:#fff}
+    .cat b{font-weight:700}
+    html{scroll-padding-top:150px}
+    .hide{display:none!important}
+    .copyall{margin-left:auto}
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header class="topbar">
+      <div class="brand">
+        <div class="mark">환여</div>
+        <div class="title">
+          <h1>지역아동센터 업무용 프롬프트 모음</h1>
+          <div class="sub">공문·회의록·보고서·보조금 정산까지, AI Agent에 복사해 붙여넣으면 바로 만들어지는 아티팩트 프롬프트</div>
+        </div>
+      </div>
+      <div class="spacer"></div>
+      <span class="period">총 <b>15</b>개 프롬프트</span>
+    </header>
+    <div class="tocwrap">
+      <div class="cats"><button class="cat on" data-c="all">전체 <b>15</b></button><button class="cat" data-c="doc">① 문서형</button><button class="cat" data-c="chk">② 체크리스트·트래커형</button><button class="cat" data-c="calc">③ 계산기·시뮬레이터형</button><button class="cat" data-c="dash">④ 보드·대시보드형</button></div>
+      <nav class="toc" id="toc"><a href="#ex0" data-c="intro"><b>00</b>사용법</a><a href="#ex1" data-c="doc"><b>01</b>운영위원회 회의록</a><a href="#ex2" data-c="doc"><b>02</b>공문(기안문) 작성 서식</a><a href="#ex3" data-c="doc"><b>03</b>프로그램 결과보고서</a><a href="#ex4" data-c="doc"><b>04</b>물품구매 견적비교표</a><a href="#ex5" data-c="chk"><b>05</b>지도점검·평가 대비 체크리스트</a><a href="#ex6" data-c="chk"><b>06</b>신규 종사자·봉사자 온보딩</a><a href="#ex7" data-c="chk"><b>07</b>공문 접수·처리 대장</a><a href="#ex8" data-c="chk"><b>08</b>연간 행사·보고 캘린더</a><a href="#ex9" data-c="calc"><b>09</b>급식비·식재료 계산기</a><a href="#ex10" data-c="calc"><b>10</b>보조금 집행·정산 계산기</a><a href="#ex11" data-c="dash"><b>11</b>월간 운영실적 대시보드</a><a href="#ex12" data-c="dash"><b>12</b>아동 출결 현황판</a><a href="#ex13" data-c="dash"><b>13</b>아동 사례관리 보드</a><a href="#ex14" data-c="dash"><b>14</b>연간 사업계획 타임라인</a><a href="#ex15" data-c="dash"><b>15</b>내년도 사업 SWOT 분석</a></nav>
+    </div>
+<section class="card ex" id="ex0" data-c="intro"><div class="ex-head"><span class="num">00 · 사용법</span><h2>이렇게 쓰세요</h2><span class="tag">복사 → 붙여넣기 → 다운로드</span></div>
+<ol class="steps"><li>위쪽 <b>유형 버튼</b>으로 목록을 고르고, 필요한 프롬프트 이름을 누르면 해당 카드로 이동합니다.</li><li>카드의 <b>복사</b> 버튼을 눌러 AI Agent 채팅창에 그대로 붙여넣으면 아티팩트가 만들어집니다.</li><li>대괄호 <code>[ ]</code> 안의 기관명·날짜·사업명은 우리 센터 상황에 맞게 바꿔 쓰세요.</li><li>마음에 들지 않으면 같은 대화창에서 "결재란을 3칸으로 늘려 줘"처럼 이어서 말하면 됩니다.</li></ol>
+<div class="note warn"><b>개인정보 주의</b><div>아동·보호자의 실명, 주민등록번호, 연락처, 주소, 건강·가정 정보는 AI 채팅창에 넣지 마세요. 양식은 <b>가명·가상 데이터</b>로 만들고, 실제 내용은 내려받은 파일에 센터 PC에서 직접 입력합니다.</div></div>
+<div class="note tip"><b>Tip</b><div>프롬프트 끝에 <i>"환여지역아동센터 기준으로, 예시 데이터는 가상의 아동 이름으로 채워줘"</i>를 붙이면 우리 센터 이름으로 예시까지 채워 줍니다.</div></div></section>
+<div class="part" data-c="doc"><span>① TYPE</span><h3>문서형 — 편집 가능한 문서 + PDF·DOCX 다운로드</h3><p>서식이 정해진 공문서·회의록·보고서를 만들 때. 완성 후 다운로드 버튼이 붙습니다.</p></div>
+<section class="card ex" id="ex1" data-c="doc"><div class="ex-head"><span class="num">01 · 문서형</span><h2>운영위원회 회의록</h2><span class="tag">회의록 · 의결사항</span></div>
+<div class="block"><div class="bar"><span class="lbl p">PROMPT</span><span class="meta">AI Agent 채팅창에 그대로 붙여넣기</span><button class="copy" data-t="b1">복사</button></div>
+<pre class="prompt" id="b1">[환여지역아동센터] 운영위원회 회의록 양식을 만들어줘.
+회의 일시·장소, 참석 위원(위원장·위원·간사)과 불참 위원, 안건, 안건별 논의 내용, 의결 결과(원안 가결/수정 가결/부결, 찬성·반대 수), 후속 조치(담당자·기한), 위원장·간사 서명란까지 칸이 나뉜 편집 가능한 문서로.
+상단에 문서번호와 회차([2026년 제4차])를 적는 칸을 넣고, 공문서처럼 날짜는 2026. 12. 12. 형식으로 표기해줘.
+완성되면 PDF, DOCX로 다운로드할 수 있는 버튼도 추가해줘.</pre></div></section>
+<section class="card ex" id="ex2" data-c="doc"><div class="ex-head"><span class="num">02 · 문서형</span><h2>공문(기안문) 작성 서식</h2><span class="tag">행정업무운영편람 형식</span></div>
+<div class="block"><div class="bar"><span class="lbl p">PROMPT</span><span class="meta">AI Agent 채팅창에 그대로 붙여넣기</span><button class="copy" data-t="b2">복사</button></div>
+<pre class="prompt" id="b2">지역아동센터에서 [포항시 ○○구청]에 보내는 공문(기안문) 작성 서식을 만들어줘.
+행정기관 공문서 형식에 맞춰 기관명, 수신(경유), 제목, 본문(1. 가. 1) 가) 순서의 항목 기호), 붙임, 본문 끝의 &#x27;끝.&#x27; 표시, 발신명의, 기안자·검토자·결재권자 서명란, 시행 번호·일자, 우편번호·주소·전화·전자우편·공개 구분까지 칸이 나뉜 편집 가능한 문서로.
+예시 본문은 [동계 방학 특별프로그램 운영 계획 보고]로 채우고, 날짜는 2026. 12. 12. 형식으로 표기해줘.
+완성되면 PDF, DOCX로 다운로드할 수 있는 버튼도 추가해줘.</pre></div></section>
+<section class="card ex" id="ex3" data-c="doc"><div class="ex-head"><span class="num">03 · 문서형</span><h2>프로그램 결과보고서</h2><span class="tag">사업 실적 · 예산 집행</span></div>
+<div class="block"><div class="bar"><span class="lbl p">PROMPT</span><span class="meta">AI Agent 채팅창에 그대로 붙여넣기</span><button class="copy" data-t="b3">복사</button></div>
+<pre class="prompt" id="b3">지역아동센터 프로그램 결과보고서 양식을 만들어줘.
+사업명, 운영 기간·장소, 대상 및 참여 인원(계획 대비 실적), 사업 목표와 달성도, 회차별 운영 내용, 참여 아동 만족도, 예산 집행 내역(비목·계획액·집행액·집행률), 성과와 개선점, 사진 첨부 칸까지 나뉜 편집 가능한 문서로.
+예시는 [2026년 여름방학 독서·체험 프로그램]으로 채우고, 집행률은 자동으로 계산되게 해줘.
+완성되면 PDF, DOCX로 다운로드할 수 있는 버튼도 추가해줘.</pre></div></section>
+<section class="card ex" id="ex4" data-c="doc"><div class="ex-head"><span class="num">04 · 문서형</span><h2>물품구매 견적비교표</h2><span class="tag">보조금 집행 · 비교견적</span></div>
+<div class="block"><div class="bar"><span class="lbl p">PROMPT</span><span class="meta">AI Agent 채팅창에 그대로 붙여넣기</span><button class="copy" data-t="b4">복사</button></div>
+<pre class="prompt" id="b4">보조금으로 물품을 살 때 쓰는 견적비교표를 만들어줘.
+구매 품목, 규격, 수량, 업체명(3개 업체), 업체별 단가·금액, 납품 기한, 사업자등록 여부, 선정 업체와 선정 사유까지 칸이 나뉜 편집 가능한 표로.
+최저가 업체가 자동으로 표시되게 하고, 하단에 담당자·센터장 결재란을 넣어줘.
+완성되면 엑셀로도 다운로드할 수 있는 버튼을 추가해줘.</pre></div></section>
+<div class="part" data-c="chk"><span>② TYPE</span><h3>체크리스트·트래커형 — 진행 상황 추적</h3><p>점검 준비, 공문 처리처럼 여러 단계를 체크하며 진행률을 눈으로 확인할 때.</p></div>
+<section class="card ex" id="ex5" data-c="chk"><div class="ex-head"><span class="num">05 · 체크리스트</span><h2>지도점검·평가 대비 체크리스트</h2><span class="tag">영역별 증빙서류</span></div>
+<div class="block"><div class="bar"><span class="lbl p">PROMPT</span><span class="meta">AI Agent 채팅창에 그대로 붙여넣기</span><button class="copy" data-t="b5">복사</button></div>
+<pre class="prompt" id="b5">지역아동센터 지자체 지도점검·평가 대비 체크리스트를 만들어줘.
+운영관리, 아동관리, 프로그램, 재정·회계, 안전·위생, 인력관리 영역으로 나누고, 각 항목에 체크박스와 담당자·증빙서류명·준비 마감일을 넣어줘.
+완료율이 상단에 퍼센트로, 영역별 완료율이 작은 막대로 자동 표시되게 해줘.</pre></div></section>
+<section class="card ex" id="ex6" data-c="chk"><div class="ex-head"><span class="num">06 · 체크리스트</span><h2>신규 종사자·봉사자 온보딩</h2><span class="tag">1일차 / 1주차 / 1개월차</span></div>
+<div class="block"><div class="bar"><span class="lbl p">PROMPT</span><span class="meta">AI Agent 채팅창에 그대로 붙여넣기</span><button class="copy" data-t="b6">복사</button></div>
+<pre class="prompt" id="b6">지역아동센터 신규 종사자·자원봉사자 온보딩 체크리스트를 만들어줘.
+입사 1일차 / 1주차 / 1개월차로 구간을 나누고, 성범죄·아동학대 범죄경력 조회, 아동학대 신고의무자 교육, 개인정보보호 서약서, 안전교육, 업무 인수인계 같은 항목에 체크박스와 담당자를 넣어줘.
+진행률이 막대그래프로 상단에 표시되게 해줘.</pre></div></section>
+<section class="card ex" id="ex7" data-c="chk"><div class="ex-head"><span class="num">07 · 체크리스트</span><h2>공문 접수·처리 대장</h2><span class="tag">처리기한 · 상태별 색</span></div>
+<div class="block"><div class="bar"><span class="lbl p">PROMPT</span><span class="meta">AI Agent 채팅창에 그대로 붙여넣기</span><button class="copy" data-t="b7">복사</button></div>
+<pre class="prompt" id="b7">공문 접수·처리 대장(트래커)을 만들어줘.
+접수일, 문서번호, 발신기관(시청·구청·교육지원청·지원단 등), 제목, 처리 기한, 처리 상태(접수/처리중/회신완료), 담당자, 회신 문서번호까지 칸이 나뉜 표로.
+처리 상태별로 색깔이 자동으로 바뀌고, 처리 기한이 3일 이내로 남은 공문은 빨간색으로 강조되게 해줘.</pre></div></section>
+<section class="card ex" id="ex8" data-c="chk"><div class="ex-head"><span class="num">08 · 체크리스트</span><h2>연간 행사·보고 캘린더</h2><span class="tag">월별 일정 · 보고 마감</span></div>
+<div class="block"><div class="bar"><span class="lbl p">PROMPT</span><span class="meta">AI Agent 채팅창에 그대로 붙여넣기</span><button class="copy" data-t="b8">복사</button></div>
+<pre class="prompt" id="b8">지역아동센터 연간 행사·보고 캘린더를 만들어줘.
+월별로 행사·프로그램명, 구분(행사/지자체 보고 마감/종사자 교육), 대상, 기간을 입력할 수 있고, 달력 형태로 한눈에 볼 수 있게 해줘.
+구분별로 색을 다르게 하고, 칸을 클릭하면 상세 내용(준비물, 제출 서류)이 펼쳐지게 해줘.</pre></div></section>
+<div class="part" data-c="calc"><span>③ TYPE</span><h3>계산기·시뮬레이터형 — 숫자를 입력하면 실시간 계산</h3><p>엑셀 대신 화면에서 보조금·급식비 숫자를 바꿔 가며 바로 확인하고 싶을 때.</p></div>
+<section class="card ex" id="ex9" data-c="calc"><div class="ex-head"><span class="num">09 · 계산기</span><h2>급식비·식재료 계산기</h2><span class="tag">월 예산 · 집행률</span></div>
+<div class="block"><div class="bar"><span class="lbl p">PROMPT</span><span class="meta">AI Agent 채팅창에 그대로 붙여넣기</span><button class="copy" data-t="b9">복사</button></div>
+<pre class="prompt" id="b9">지역아동센터 급식비·식재료 계산기를 만들어줘.
+이용 아동 수, 월 급식 일수, 1식 단가[○,○○○원]를 입력하면 월 급식 예산이 계산되고, 식재료 구입 내역(일자·품목·금액)을 입력하면 누적 집행액, 잔액, 집행률이 자동으로 계산되게 해줘.
+집행률이 경과 일수 비율보다 10%p 이상 높으면 &#x27;과다 집행&#x27; 경고가 뜨게 하고, 구입 내역을 추가·삭제하는 버튼도 넣어줘.</pre></div></section>
+<section class="card ex" id="ex10" data-c="calc"><div class="ex-head"><span class="num">10 · 계산기</span><h2>보조금 집행·정산 계산기</h2><span class="tag">비목별 집행률 · 시뮬레이션</span></div>
+<div class="block"><div class="bar"><span class="lbl p">PROMPT</span><span class="meta">AI Agent 채팅창에 그대로 붙여넣기</span><button class="copy" data-t="b10">복사</button></div>
+<pre class="prompt" id="b10">지역아동센터 보조금 집행·정산 계산기를 만들어줘.
+비목(인건비, 운영비, 프로그램비, 급식비)별로 예산액과 집행액을 입력하면 집행률, 잔액, 남은 개월 수 기준 월평균 사용 가능액이 자동으로 계산되게 해줘.
+비목 간 전용이 필요한지 판정(여유/적정/부족)을 색깔로 보여주고, 이용 아동 수가 ±5명 바뀌었을 때 급식비와 프로그램비가 어떻게 변하는지도 같이 보여줘.</pre></div></section>
+<div class="part" data-c="dash"><span>④ TYPE</span><h3>보드·대시보드형 — 한눈에 보는 현황판</h3><p>운영실적·출결·사례관리처럼 여러 데이터를 한 화면에서 보고 관리할 때.</p></div>
+<section class="card ex" id="ex11" data-c="dash"><div class="ex-head"><span class="num">11 · 보드</span><h2>월간 운영실적 대시보드</h2><span class="tag">이용 아동 · 출석률 · 프로그램</span></div>
+<div class="block"><div class="bar"><span class="lbl p">PROMPT</span><span class="meta">AI Agent 채팅창에 그대로 붙여넣기</span><button class="copy" data-t="b11">복사</button></div>
+<pre class="prompt" id="b11">지역아동센터 월간 운영실적 대시보드를 만들어줘.
+이용 아동 수, 평균 출석률, 프로그램 운영 횟수·참여 인원, 급식 제공 수, 상담 건수를 카드와 그래프로 보여주고, 전월 대비 증감률과 목표 달성률을 함께 표시해줘.
+목표에 못 미치는 수치는 색깔로 강조하고, 월을 바꾸면 그래프가 실시간으로 갱신되게 해줘.</pre></div></section>
+<section class="card ex" id="ex12" data-c="dash"><div class="ex-head"><span class="num">12 · 보드</span><h2>아동 출결 현황판</h2><span class="tag">학년 필터 · 연속 결석</span></div>
+<div class="block"><div class="bar"><span class="lbl p">PROMPT</span><span class="meta">AI Agent 채팅창에 그대로 붙여넣기</span><button class="copy" data-t="b12">복사</button></div>
+<pre class="prompt" id="b12">아동 출결 현황판을 만들어줘.
+아동별(이름은 가명) 출석 일수, 결석 일수, 출석률을 표로 보여주고, 학년을 클릭하면 그 학년만 필터링되게 해줘.
+3일 이상 연속 결석한 아동은 &#x27;확인 필요&#x27; 표시와 함께 상단에 따로 모아서 보여줘.</pre></div></section>
+<section class="card ex" id="ex13" data-c="dash"><div class="ex-head"><span class="num">13 · 보드</span><h2>아동 사례관리 보드</h2><span class="tag">칸반 · 단계 이동</span></div>
+<div class="block"><div class="bar"><span class="lbl p">PROMPT</span><span class="meta">AI Agent 채팅창에 그대로 붙여넣기</span><button class="copy" data-t="b13">복사</button></div>
+<pre class="prompt" id="b13">아동 사례관리 보드를 만들어줘.
+초기상담 / 욕구사정 / 서비스 연계 / 모니터링 / 종결 단계로 칸반보드 형태로 나누고, 각 카드에 아동 이니셜, 담당 선생님, 연계 기관, 다음 점검일을 넣어줘.
+카드를 드래그해서 단계를 옮길 수 있게 하고, 다음 점검일이 지난 카드는 빨간 테두리로 표시해줘.</pre></div></section>
+<section class="card ex" id="ex14" data-c="dash"><div class="ex-head"><span class="num">14 · 보드</span><h2>연간 사업계획 타임라인</h2><span class="tag">간트차트 · 오늘 표시</span></div>
+<div class="block"><div class="bar"><span class="lbl p">PROMPT</span><span class="meta">AI Agent 채팅창에 그대로 붙여넣기</span><button class="copy" data-t="b14">복사</button></div>
+<pre class="prompt" id="b14">지역아동센터 연간 사업계획 타임라인을 만들어줘.
+사업계획 수립, 보조금 신청, 프로그램 운영, 중간 점검, 결과보고·정산 단계를 간트차트 형태로 보여주고, 각 단계를 클릭하면 세부 일정과 제출 서류가 펼쳐지게 해줘.
+현재 날짜가 세로선으로 표시되게 해줘.</pre></div></section>
+<section class="card ex" id="ex15" data-c="dash"><div class="ex-head"><span class="num">15 · 보드</span><h2>내년도 사업 SWOT 분석</h2><span class="tag">4분면 캔버스 · PDF</span></div>
+<div class="block"><div class="bar"><span class="lbl p">PROMPT</span><span class="meta">AI Agent 채팅창에 그대로 붙여넣기</span><button class="copy" data-t="b15">복사</button></div>
+<pre class="prompt" id="b15">[2027년도 사업계획] 수립을 위한 지역아동센터 SWOT 분석 캔버스를 만들어줘.
+강점, 약점, 기회, 위협 4분면으로 나누고 각 칸에 항목을 자유롭게 추가할 수 있게 해줘.
+4분면 아래에 SO·WO·ST·WT 전략을 적는 칸도 넣고, 완성되면 PDF로 다운로드할 수 있는 버튼도 추가해줘.</pre></div></section>
+    <div class="foot">각 카드의 <b>복사</b> 버튼으로 프롬프트를 바로 붙여 넣을 수 있습니다.<br>프롬프트의 <b>[ ]</b> 부분은 센터 상황에 맞게 바꿔 쓰세요. · 환여지역아동센터 업무용</div>
+  </div>
+
+  <script>
+    async function copyText(t) {
+      try { await navigator.clipboard.writeText(t); return true; }
+      catch {
+        const ta = document.createElement('textarea');
+        ta.value = t; ta.style.position = 'fixed'; ta.style.opacity = '0';
+        document.body.appendChild(ta); ta.select();
+        let ok = false; try { ok = document.execCommand('copy'); } catch { }
+        ta.remove(); return ok;
+      }
+    }
+    document.querySelectorAll('.copy').forEach(b => b.addEventListener('click', async () => {
+      const ok = await copyText(document.getElementById(b.dataset.t).textContent);
+      b.textContent = ok ? '복사됨 ✓' : '복사 실패';
+      b.classList.toggle('done', ok);
+      setTimeout(() => { b.textContent = '복사'; b.classList.remove('done'); }, 1600);
+    }));
+    /* 유형 선택 */
+    document.querySelectorAll('.cat').forEach(btn => btn.addEventListener('click', () => {
+      const c = btn.dataset.c;
+      document.querySelectorAll('.cat').forEach(x => x.classList.toggle('on', x === btn));
+      document.querySelectorAll('.part, .ex, .toc a').forEach(el => {
+        const ec = el.dataset.c;
+        el.classList.toggle('hide', !(c === 'all' || ec === c));
+      });
+      const part = document.querySelector('.part:not(.hide)');
+      if (c !== 'all' && part) window.scrollTo({top: part.getBoundingClientRect().top + window.scrollY - document.querySelector('.tocwrap').offsetHeight - 24, behavior:'smooth'});
+      else window.scrollTo({top:0, behavior:'smooth'});
+    }));
+    /* 목차 현재 위치 표시 */
+    const links = [...document.querySelectorAll('.toc a')];
+    const io = new IntersectionObserver(es => es.forEach(e => {
+      if (!e.isIntersecting) return;
+      links.forEach(a => {
+        const on = a.getAttribute('href') === '#' + e.target.id;
+        a.classList.toggle('on', on);
+        if (on) { const t = document.getElementById('toc'); t.scrollTo({ left: a.offsetLeft - t.clientWidth / 2 + a.clientWidth / 2, behavior: 'smooth' }); }
+      });
+    }), { rootMargin: '-40% 0px -55% 0px' });
+    document.querySelectorAll('.ex').forEach(s => io.observe(s));
+  </script>
+</body>
+</html>
