@@ -1,38 +1,51 @@
-# AI시대의 보고서 리터러시 · 프롬프트
+# yes_prom 3분기 정적 사이트 (Agent Store 산출물)
 
-『AI시대의 보고서 리터러시』 교안(본편 12화 + 실전 Tip 14개)의 프롬프트를 골라 쓰는 웹 페이지입니다.
-왼쪽 목차에서 프롬프트를 고르고, 점선 박스(빈칸)를 채운 뒤 **복사** 버튼으로 AI 대화창에 붙여 넣으세요.
+홈에서 **기업용 / 공공용 / 맞춤형** 중 하나를 고른 뒤, 각 갈래 안에서 본편·실전 TIP·프롬프트를 사용한다.
 
-## 실행 방법
+## 트리
 
-```bash
-git clone https://github.com/iksangyoo-sys/yes_prom.git
-cd yes_prom
-python3 -m http.server 8000
+```
+yes-prom-site/
+├── index.html          # 3분기 진입
+├── corp/               # 기업용 (기존 본편·실전 TIP, 문구 불변)
+│   ├── index.html
+│   └── prompts.js      # 원본 yes_prom/prompts.js와 바이트 동일
+├── public/             # 공공용 (신규)
+│   ├── index.html
+│   └── prompts.js
+├── custom/             # 맞춤형 (기존 페이지 재배치)
+│   ├── index.html
+│   └── child-center.html
+└── README.md
 ```
 
-브라우저에서 <http://127.0.0.1:8000/> 을 엽니다. (`index.html`을 더블클릭해 바로 열어도 동작합니다.)
+## 원칙
 
-## 사용법
+| 갈래 | 내용 | 양식 기본 |
+|------|------|-----------|
+| 기업용 | 기존 yes_prom 문구 그대로, 경로만 `/corp/` | 가로형 장표 (`/koreport-skill`) |
+| 공공용 | `공공기관보고서` MD + goreport-skill 구조로 **신규** | A4 **세로** 개조식 (`/goreport-skill`) |
+| 맞춤형 | 기존 custom 페이지 그대로, 경로만 `/custom/` | (페이지별) |
 
-- **점선 박스** — 직접 채우는 칸입니다. 클릭해서 입력하면 이 브라우저에 자동 저장됩니다.
-- **노란 대괄호** (`[확인 필요]`, `[추정]` 등) — AI가 답에 붙이는 표시이니 그대로 두세요.
-- **복사** — 채운 내용을 합쳐 프롬프트 전체를 복사합니다. 비워 둔 칸은 `[대괄호]` 그대로 복사됩니다.
-- 새 대화를 열면 제1화의 **기본정보 블록**을 먼저 보내고 각 프롬프트를 이어서 보내세요.
+공공용은 기업용 문장·예시를 복사하지 않는다. 소스 매핑은 `../public-md-mapping.md`.
 
-## 파일 구성
+## 로컬에서 보기
 
-| 파일 | 내용 |
-| --- | --- |
-| `index.html` | 화면 (사이드바 목차, 프롬프트 카드, 복사 기능) |
-| `prompts.js` | 프롬프트 데이터 (본편 12화 + 실전 14개, 132개 프롬프트 + 기본정보 블록). 2026-12-13에 책 원고·강의 교안을 근거로 보강·추가함(id 1000 이상이 추가분, 내역은 `CHANGELOG_261213.md`). |
-| `custom/child-center.html` | 맞춤형 › 지역아동센터 업무용 프롬프트 모음 (독립 페이지, 목차에서 열면 본문 안에 표시. 새 맞춤형 페이지는 `custom/`에 넣고 `index.html`의 `CUSTOM` 목록에 한 줄 추가) |
-| `tools/build_data.py` | PPTX 교안에서 `prompts.js`를 다시 만드는 스크립트 |
-
-※ 2026-12-13 보강분은 PPTX에 없으므로, 아래 스크립트로 다시 만들면 보강 내용이 사라집니다.
-
-교안 PPTX를 고쳤다면 다음 명령으로 데이터를 다시 만듭니다 (`pip install python-pptx` 필요).
+정적 파일이므로 아무 HTTP 서버로 루트(`yes-prom-site/`)를 열면 된다.
 
 ```bash
-python3 tools/build_data.py 교안.pptx prompts.js
+python3 -m http.server 8765 --directory /cursor/stores/self/docs/yes-prom-site
+# → http://127.0.0.1:8765/
 ```
+
+## GitHub Pages 동기화
+
+이 트리는 Agent Store 산출물이다. `iksangyoo-sys/yes_prom`에 push·Pages 반영하려면 해당 저장소 **write access**가 필요하다. 접근이 생기면 이 트리를 저장소 루트(또는 `docs/`)에 맞춰 옮기면 된다.
+
+## 딥링크 변경
+
+| 이전 (Pages) | 이후 (이 트리) |
+|--------------|----------------|
+| `/#/4` (기업 프롬프트) | `/corp/index.html#/4` |
+| `/#/page/child-center` | `/custom/index.html#/page/child-center` 또는 `/custom/child-center.html` |
+| (없음) | `/public/index.html#/<id>` |
