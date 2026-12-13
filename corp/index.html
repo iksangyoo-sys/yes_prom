@@ -213,12 +213,21 @@
     vertical-align: middle;
   }
 
+
+  .branch-tabs { display: flex; gap: 6px; margin: 14px 14px 6px; }
+  .branch-tabs a {
+    flex: 1; text-align: center; padding: 10px 0; border-radius: 8px;
+    border: 1px solid #2a4a6b; background: #0b2238; color: #c4ceda;
+    font-size: 16px; font-weight: 800; text-decoration: none; letter-spacing: -0.2px;
+  }
+  .branch-tabs a:hover { border-color: var(--accent); color: #fff; }
+  .branch-tabs a.on { background: var(--accent); border-color: var(--accent); color: #fff; }
 </style>
 </head>
 <body>
 <button type="button" id="menu" aria-label="메뉴">☰</button>
 <aside id="side">
-  <a class="back-branches" href="../index.html">← 기업용 · 공공용 · 맞춤형</a>
+  <nav class="branch-tabs"><a href="../corp/index.html" class="on">기업용</a><a href="../public/index.html">공공용</a><a href="../custom/index.html">맞춤형</a></nav>
   <div class="brand" onclick="location.hash=''">
     <b>AI시대의 보고서 리터러시<span class="branch-badge">기업용</span></b>
     <span id="tagline">기업·장표 보고서용 프롬프트</span>
@@ -311,8 +320,6 @@
     view.innerHTML = `
       <h1>AI시대의 보고서 리터러시</h1>
       <p class="home-lead">${esc(TAGLINE)}</p>
-      <p class="home-lead" style="font-size:14px;color:var(--muted)">기업용 브랜치입니다. 본편·실전 TIP·프롬프트 문구는 기존 yes_prom과 동일하며 위치만 옮겼습니다.</p>
-      <p class="home-lead" style="font-size:14px;color:var(--muted)">본편 12화와 실전 Tip ${DATA.filter(isPractice).length}개로 구성했습니다.</p>
       <ul class="rules">
         <li>왼쪽 목차에서 챕터와 프롬프트를 고르세요.</li>
         <li><span class="f" style="min-width:0">점선 박스</span> 는 여러분이 직접 채우는 칸입니다.</li>

@@ -212,13 +212,22 @@
   .page-frame { width: 100%; height: calc(100vh - 120px); border: 1px solid var(--line); border-radius: 12px; background: #0b1622; }
   .custom-wrap { max-width: 1100px; margin: 0 auto; padding: 24px 28px 60px; }
   .custom-wrap .crumb a { color: var(--accent); text-decoration: none; }
+
+  .branch-tabs { display: flex; gap: 6px; margin: 14px 14px 6px; }
+  .branch-tabs a {
+    flex: 1; text-align: center; padding: 10px 0; border-radius: 8px;
+    border: 1px solid #2a4a6b; background: #0b2238; color: #c4ceda;
+    font-size: 16px; font-weight: 800; text-decoration: none; letter-spacing: -0.2px;
+  }
+  .branch-tabs a:hover { border-color: var(--accent); color: #fff; }
+  .branch-tabs a.on { background: var(--accent); border-color: var(--accent); color: #fff; }
+  .branch-tabs.top { margin: 0 0 24px; max-width: 520px; }
 </style>
 </head>
 <body class="home-body">
   <div class="custom-wrap" id="view">
-    <p class="crumb"><a href="../index.html">← 3분기 홈</a> · 맞춤형</p>
-    <h1 style="color:var(--accent);font-size:30px;margin:0 0 8px">맞춤형</h1>
-    <p class="lead" style="color:#c4ceda;margin:0 0 24px">기존 맞춤 페이지를 이 브랜치 아래로 옮겼습니다. 문구·아티팩트는 변경하지 않았습니다.</p>
+    <nav class="branch-tabs top"><a href="../corp/index.html">기업용</a><a href="../public/index.html">공공용</a><a href="../custom/index.html" class="on">맞춤형</a></nav>
+    <h1 style="color:var(--accent);font-size:30px;margin:0 0 20px">맞춤형</h1>
     <div class="branch-grid" style="grid-template-columns:1fr; max-width:520px">
       <a class="branch-card" href="#/page/child-center" id="open-cc">
         <div class="eyebrow">지역아동센터</div>
