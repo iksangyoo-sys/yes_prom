@@ -228,17 +228,23 @@
   <div class="custom-wrap" id="view">
     <nav class="branch-tabs top"><a href="../corp/index.html">기업용</a><a href="../public/index.html">공공용</a><a href="../custom/index.html" class="on">맞춤형</a></nav>
     <h1 style="color:var(--accent);font-size:30px;margin:0 0 20px">맞춤형</h1>
-    <div class="branch-grid" style="grid-template-columns:1fr; max-width:520px">
+    <div class="branch-grid" style="grid-template-columns:repeat(auto-fill,minmax(300px,1fr)); max-width:1060px">
       <a class="branch-card" href="#/page/child-center" id="open-cc">
         <div class="eyebrow">지역아동센터</div>
         <h2 style="font-size:22px">업무용 프롬프트 모음</h2>
         <p>회의록·공문·결과보고서부터 정산 계산기·현황판까지, 센터 업무용 아티팩트 프롬프트 15개</p>
         <div class="go">열기 →</div>
       </a>
+      <a class="branch-card" href="#/page/welfare-center">
+        <div class="eyebrow">사회복지관·복지센터</div>
+        <h2 style="font-size:22px">업무용 프롬프트 모음</h2>
+        <p>사업계획서·결과보고서·사례회의록부터 재원별 정산 계산기·사례관리 보드까지, 복지관 업무용 아티팩트 프롬프트 16개</p>
+        <div class="go">열기 →</div>
+      </a>
     </div>
     <div id="frame-slot" style="display:none;margin-top:24px">
-      <p class="crumb">맞춤형 · 지역아동센터 · <a class="page-open" href="child-center.html?v=261213-1" target="_blank" rel="noopener">새 창으로 열기 ↗</a></p>
-      <iframe class="page-frame" id="frame" title="지역아동센터" allow="clipboard-write"></iframe>
+      <p class="crumb">맞춤형 · <span id="frame-name"></span> · <a class="page-open" id="frame-open" href="#" target="_blank" rel="noopener">새 창으로 열기 ↗</a></p>
+      <iframe class="page-frame" id="frame" title="" allow="clipboard-write"></iframe>
     </div>
   </div>
   <a class="ailit-home" href="https://iksangyoo-sys.github.io/yes-profile/"><span class="ailit-dot"></span>AI리터러시연구원</a>
@@ -251,14 +257,24 @@
 </style>
   <script>
   (function(){
+    var V = '261213-2';
+    var PAGES = {
+      'child-center':   { file: 'child-center.html',   name: '지역아동센터', title: '지역아동센터 업무용 프롬프트 모음' },
+      'welfare-center': { file: 'welfare-center.html', name: '복지센터',     title: '복지센터 업무용 프롬프트 모음' }
+    };
     function route(){
-      const m = location.hash.match(/^#\/page\/([\w-]+)/);
-      const slot = document.getElementById('frame-slot');
-      const frame = document.getElementById('frame');
-      if (m && m[1] === 'child-center') {
+      var m = location.hash.match(/^#\/page\/([\w-]+)/);
+      var slot = document.getElementById('frame-slot');
+      var frame = document.getElementById('frame');
+      var pg = m && PAGES[m[1]];
+      if (pg) {
+        var url = pg.file + '?v=' + V;
         slot.style.display = 'block';
-        frame.src = 'child-center.html?v=261213-1';
-        document.title = '지역아동센터 업무용 프롬프트 모음 · 맞춤형';
+        if (frame.getAttribute('src') !== url) frame.src = url;
+        frame.title = pg.name;
+        document.getElementById('frame-name').textContent = pg.name;
+        document.getElementById('frame-open').href = url;
+        document.title = pg.title + ' · 맞춤형';
         window.scrollTo(0, slot.offsetTop - 20);
       } else {
         slot.style.display = 'none';
@@ -266,9 +282,6 @@
         document.title = '맞춤형 · yes_prom';
       }
     }
-    document.getElementById('open-cc').addEventListener('click', function(e){
-      /* hash navigation */
-    });
     window.addEventListener('hashchange', route);
     route();
   })();
