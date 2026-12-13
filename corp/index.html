@@ -228,17 +228,19 @@
 <button type="button" id="menu" aria-label="메뉴">☰</button>
 <aside id="side">
   <nav class="branch-tabs"><a href="../corp/index.html" class="on">기업용</a><a href="../public/index.html">공공용</a><a href="../custom/index.html">맞춤형</a></nav>
+  <div class="search"><input id="q" type="search" placeholder="기업용·공공용 프롬프트 검색"></div>
   <div class="brand" onclick="location.hash=''">
     <b>AI시대의 보고서 리터러시<span class="branch-badge">기업용</span></b>
     <span id="tagline">기업·장표 보고서용 프롬프트</span>
   </div>
-  <div class="search"><input id="q" type="search" placeholder="프롬프트 검색"></div>
   <nav id="nav"></nav>
 </aside>
 <main id="main"><div class="wrap" id="view"></div></main>
 <div class="toast" id="toast"></div>
 
 <script src="prompts.js?v=261213-3"></script>
+<script src="../search-index.js?v=261213-4"></script>
+<script src="../search.js?v=261213-4"></script>
 <script>
 (function () {
   const DATA = window.PROMPT_DATA || [];
@@ -297,7 +299,15 @@
     if (e.target.closest('a')) document.body.classList.remove('open');
   });
   const qInput = document.getElementById('q');
-  qInput.addEventListener('input', () => renderNav(qInput.value));
+  function refreshNav() {
+    const q = qInput.value.trim();
+    if (q && window.YP_SEARCH) {
+      const id = currentId();
+      YP_SEARCH.render(nav, q, { base: '../', here: 'corp', cur: id != null ? 'corp/index.html#/' + id : '' });
+    } else renderNav('');
+  }
+  if (window.YP_SEARCH && !qInput.value) qInput.value = YP_SEARCH.load();
+  qInput.addEventListener('input', () => { if (window.YP_SEARCH) YP_SEARCH.save(qInput.value.trim()); refreshNav(); });
   document.getElementById('menu').onclick = () => document.body.classList.toggle('open');
   document.getElementById('side').addEventListener('click', e => { if (e.target.id === 'side') document.body.classList.remove('open'); });
 
@@ -416,7 +426,7 @@
   function route() {
     const id = currentId();
     if (id != null && byId[id] != null) renderItem(byId[id]); else renderHome();
-    renderNav(qInput.value);
+    refreshNav();
     document.getElementById('main').scrollTop = 0; window.scrollTo(0, 0);
     const a = nav.querySelector('a.active');
     if (a) a.scrollIntoView({ block: 'nearest' });
