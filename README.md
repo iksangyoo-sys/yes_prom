@@ -12,7 +12,7 @@ yes-prom-site/
 │   └── prompts.js      # 원본 yes_prom/prompts.js와 바이트 동일
 ├── public/             # 공공용 (신규)
 │   ├── index.html
-│   └── prompts.js
+│   └── prompts.js      # tools/build_public.py 로 생성
 ├── custom/             # 맞춤형 (기존 페이지 재배치)
 │   ├── index.html
 │   └── child-center.html
@@ -49,3 +49,13 @@ python3 -m http.server 8765 --directory /cursor/stores/self/docs/yes-prom-site
 | `/#/4` (기업 프롬프트) | `/corp/index.html#/4` |
 | `/#/page/child-center` | `/custom/index.html#/page/child-center` 또는 `/custom/child-center.html` |
 | (없음) | `/public/index.html#/<id>` |
+
+## 공공용 프롬프트 고치기
+
+`public/prompts.js`는 직접 고치지 않는다. `tools/build_public.py`(원본)를 고친 뒤
+
+```bash
+python3 tools/build_public.py
+```
+
+로 다시 만들고, `public/index.html`의 `prompts.js?v=...` 꼬리표를 올린다. 구성: 시작하기(기본정보·지시 해석·사실 시트) → 쓰는 법 10단계 → 유형별 실전 12 → 교정·결재 대비. 프롬프트마다 작성 원칙을 넣어 스킬 없이도 어떤 AI에서나 작동한다. 공개 사이트이므로 교정 원문·실명·기관 식별정보는 싣지 않는다.

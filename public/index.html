@@ -158,6 +158,14 @@
 
   .navsec { padding: 14px 18px 6px; font-size: 11.5px; font-weight: 800; letter-spacing: 1.5px; color: var(--accent); border-top: 1px solid #0a1f33; }
   .navsec:first-child { border-top: 0; padding-top: 4px; }
+  .quick { border: 1px solid var(--line); border-radius: 10px; overflow: hidden; margin-top: 10px; }
+  .qrow { display: flex; gap: 14px; padding: 10px 14px; border-top: 1px solid var(--line); align-items: baseline; }
+  .qrow:first-child { border-top: 0; }
+  .qq { flex: 0 0 300px; color: #fff; font-weight: 600; font-size: 14px; }
+  .qa { display: flex; flex-wrap: wrap; gap: 6px 14px; }
+  .qa a { color: var(--accent); text-decoration: none; font-size: 14px; }
+  .qa a:hover { text-decoration: underline; }
+  @media (max-width: 760px) { .qrow { flex-direction: column; gap: 4px; } .qq { flex: none; } }
   .goals { margin: 0 0 22px; background: #142030; border: 1px solid var(--line); border-radius: 10px; padding: 12px 16px; color: #c4ceda; font-size: 14px; }
   .goals b { color: var(--accent); font-size: 12.5px; letter-spacing: 1px; display: block; margin-bottom: 4px; }
   .goals ul { margin: 0; padding-left: 18px; }
@@ -229,16 +237,18 @@
 <main id="main"><div class="wrap" id="view"></div></main>
 <div class="toast" id="toast"></div>
 
-<script src="prompts.js?v=261213-1"></script>
+<script src="prompts.js?v=261213-2"></script>
 <script>
 (function () {
   const DATA = window.PROMPT_DATA || [];
-  const KEY = 'yes_prom_public_261213';
+  const KEY = 'yes_prom_public_261213b';
   const isPrompt = it => (it.label || '').startsWith('프롬프트');
   const isPractice = ch => (ch.title || '').startsWith('[실전');
+  const secOf = ch => ch.sec || (isPractice(ch) ? '실전 Tip' : '본편 10화');
+  const SECS = [...new Set(DATA.map(secOf))];
   const basic = DATA.flatMap(ch => ch.items).find(it => it.label === '기본정보 블록');
   const nPrompts = DATA.reduce((n, ch) => n + ch.items.filter(isPrompt).length, 0);
-  const TAGLINE = nPrompts ? `${nPrompts}개의 프롬프트로 AI를 더 잘 부리고, AI가 써준 초안을 제대로 고치기` : '공공·공무원 세로형 보고서용 프롬프트';
+  const TAGLINE = nPrompts ? `공무원 보고서 실전 프롬프트 ${nPrompts}개 — 지시 해석부터 결재 대비까지` : '공공·공무원 세로형 보고서용 프롬프트';
   const tagEl = document.getElementById('tagline');
   if (tagEl) tagEl.textContent = TAGLINE;
   const ICON_DOC = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/><path d="M8 13h8M8 17h8M8 9h2"/></svg>';
@@ -268,7 +278,7 @@
       if (q && !items.length) return '';
       const hasCur = ch.items.some(it => it.id === cur);
       const closed = !q && !hasCur && !openChaps.has(ci);
-      const s = isPractice(ch) ? '실전 Tip' : '본편 10화';
+      const s = secOf(ch);
       const head = s !== sec ? `<div class="navsec">${(sec = s)}</div>` : '';
       return `${head}<div class="chap${closed ? ' closed' : ''}" data-ci="${ci}">
         <button type="button">${ICON_DIR}<span>${esc(ch.title)}</span><span class="arrow">▾</span></button>
@@ -305,26 +315,37 @@
     }).join('');
   }
 
+  const QUICK = [
+    ['지시를 막 받았다 — 무엇을 써야 할지 모르겠다', [9002, 9003, 9007]],
+    ['자료는 모았는데 어떻게 엮을지 모르겠다', [9035, 9007, 9009]],
+    ['검토·개선방안 보고서를 처음부터 써야 한다', [9020, 9008, 9010]],
+    ['행사·회의·교육 계획(안)을 올려야 한다', [9022, 9044]],
+    ['끝난 일의 결과를 보고해야 한다', [9023, 9045, 9046]],
+    ['사건·사고가 터졌다 — 지금 바로 보고', [9024, 9047]],
+    ['회의자료·회의결과를 정리해야 한다', [9049, 9025]],
+    ['성과지표·자체평가 보고서를 써야 한다', [9027, 9028]],
+    ['보도자료·말씀자료가 필요하다', [9026, 9057, 9061]],
+    ['의회 답변·감사 준비를 해야 한다', [9054, 9055]],
+    ['초안이 있다 — 결재 전에 고치고 싶다', [9019, 9034, 9060]],
+    ['상사에게 반려됐다', [9059, 9004, 9005]],
+  ];
   function renderHome() {
     document.title = '공공기관 보고서 리터러시 · 공공용';
     const card = ch => `<a href="#/${ch.items[0].id}"><b>${esc(ch.title)}</b><span>프롬프트 ${ch.items.filter(isPrompt).length}개</span>${ch.goals ? `<em>${ch.goals.map(esc).join('<br>')}</em>` : ''}</a>`;
     view.innerHTML = `
       <h1>공공기관 보고서 리터러시</h1>
       <p class="home-lead">${esc(TAGLINE)}</p>
-      <p class="home-lead" style="font-size:14px;color:var(--muted)">공공용 브랜치입니다. A4 <b style="color:#fff;font-weight:700">세로형</b> 개조식·결재권자 관점. 1급 소스: 공공기관보고서 MD (+ goreport-skill 구조).</p>
-      <p class="home-lead" style="font-size:14px;color:var(--muted)">본편 10화와 실전 Tip ${DATA.filter(isPractice).length}개로 구성했습니다. 기업용 문장·양식을 복사하지 않았습니다.</p>
+      <p class="home-lead" style="font-size:14px;color:var(--muted)">대통령 비서실 보고서 작성 매뉴얼, 공무원 기획실무 교재, 현업 공무원 보고서 교정 의견 131건과 교정본, 정부 부처 성과분석 보고서를 바탕으로 만들었습니다. 기본값은 A4 <b style="color:#fff;font-weight:700">세로</b> 개조식(□ ○ - ·)·결재권자 관점입니다.</p>
+      <p class="home-lead" style="font-size:14px;color:var(--muted)">프롬프트마다 작성 원칙이 들어 있어 ChatGPT·Claude·Gemini·기관 내부 생성형 AI 어디에 붙여 넣어도 바로 작동합니다.</p>
       <ul class="rules">
-        <li>왼쪽 목차에서 챕터와 프롬프트를 고르세요.</li>
-        <li><span class="f" style="min-width:0">점선 박스</span> 는 여러분이 직접 채우는 칸입니다.</li>
-        <li><span class="mark">[확인 필요]</span> 처럼 노란 대괄호는 AI가 답에 붙이는 표시이니 그대로 두세요.</li>
-        <li>‘복사’ 버튼을 누르면 채운 내용까지 합쳐 프롬프트가 복사됩니다.</li>
-        ${basic ? `<li>새 대화를 열면 <a href="#/${basic.id}" style="color:var(--accent)">기본정보 블록</a>을 먼저 보내고, 각 프롬프트를 이어서 보내세요.</li>` : ''}
+        <li>새 대화를 열면 ${basic ? `<a href="#/${basic.id}" style="color:var(--accent)">기본정보 블록</a>` : '기본정보 블록'}을 먼저 보내고, 필요한 프롬프트를 이어서 보내세요.</li>
+        <li><span class="f" style="min-width:0">점선 박스</span> 는 직접 채우는 칸입니다. 채운 내용은 이 브라우저에만 저장됩니다.</li>
+        <li><span class="mark">[확인 필요]</span> <span class="mark">[추정]</span> 은 AI가 답에 붙이는 표시입니다. 이 표시가 붙은 곳은 반드시 사람이 확인하세요.</li>
+        <li>비공개 수치·실명·개인정보는 붙여 넣기 전에 가명으로 바꾸고, 기관이 허용한 AI만 쓰세요.</li>
       </ul>
-      <h2>본편 10화</h2>
-      <div class="grid">${DATA.filter(ch => !isPractice(ch)).map(card).join('')}</div>
-      
-      <h2>실전 Tip</h2>
-      <div class="grid">${DATA.filter(isPractice).map(card).join('')}</div>
+      <h2>지금 상황에 맞는 프롬프트</h2>
+      <div class="quick">${QUICK.map(([q, ids]) => `<div class="qrow"><div class="qq">${esc(q)}</div><div class="qa">${ids.filter(id => byId[id] != null).map(id => `<a href="#/${id}">${esc(flat[byId[id]].it.title)}</a>`).join('')}</div></div>`).join('')}</div>
+      ${SECS.map(sec => `<h2>${esc(sec)}</h2><div class="grid">${DATA.filter(ch => secOf(ch) === sec).map(card).join('')}</div>`).join('')}
       `;
   }
 
@@ -341,7 +362,7 @@
       <div class="crumb">${esc(ch.title)} · ${ii + 1}/${ch.items.length}</div>
       <h1>${esc(it.title)}</h1>
       ${it.sub ? `<p class="sub">${esc(it.sub)}</p>` : ''}
-      ${ch.goals && ii === 0 ? `<div class="goals"><b>학습목표</b><ul>${ch.goals.map(g => `<li>${esc(g)}</li>`).join('')}</ul></div>` : ''}
+      ${ch.goals && ii === 0 ? `<div class="goals"><b>이럴 때 쓰세요</b><ul>${ch.goals.map(g => `<li>${esc(g)}</li>`).join('')}</ul></div>` : ''}
       <div class="card">
         <div class="card-head">${esc(it.label === '프롬프트' ? 'PROMPT' : it.label)}<span class="sp"></span>
           <button class="btn" data-act="reset">${ICON_RESET}입력 지우기</button>
