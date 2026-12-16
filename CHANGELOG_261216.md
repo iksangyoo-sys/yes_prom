@@ -83,3 +83,5 @@
 - 기준값 바꿔 돌리기의 기본값과 스킬 직접 만들기의 '함께 점검할 것'을 koreport-depart 1.1.0에 맞췄다. 공통 규칙은 1~12.
 - 지역아동센터·사회복지관·복지센터를 새 섹션 '양식 만들기 사례' 아래 서브 묶음으로 옮겼다(#/sec/forms). 기존 주소는 그대로 열린다.
 - 생성: python3 tools/build_custom.py <모음집.txt> <koreport-depart/shared/common-rules.md>
+
+- 일반 직원용 문구 정리: 맞춤형 '직접 만들기' 안내의 수업·실습 전제 문구 삭제(build_custom.py). 기업용 실전 Tip 14개 묶음의 학습목표를 '이럴 때 쓰세요' 사용 상황으로 바꾸고, 팁 3곳의 '실습'·'책의 예시' 표현을 일반 문장으로 고침(corp/prompts.js 직접 수정, build_data.py로 다시 만들면 되돌아가므로 주의). 검색 색인 재생성.

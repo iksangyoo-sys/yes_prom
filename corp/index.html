@@ -238,7 +238,7 @@
 <main id="main"><div class="wrap" id="view"></div></main>
 <div class="toast" id="toast"></div>
 
-<script src="prompts.js?v=261216-1"></script>
+<script src="prompts.js?v=261216-2"></script>
 <script src="../search-index.js?v=261213-4"></script>
 <script src="../search.js?v=261213-4"></script>
 <script>
@@ -358,7 +358,7 @@
       <div class="crumb">${esc(ch.title)} · ${ii + 1}/${ch.items.length}</div>
       <h1>${esc(it.title)}</h1>
       ${it.sub ? `<p class="sub">${esc(it.sub)}</p>` : ''}
-      ${ch.goals && ii === 0 ? `<div class="goals"><b>학습목표</b><ul>${ch.goals.map(g => `<li>${esc(g)}</li>`).join('')}</ul></div>` : ''}
+      ${ch.goals && ii === 0 ? `<div class="goals"><b>이럴 때 쓰세요</b><ul>${ch.goals.map(g => `<li>${esc(g)}</li>`).join('')}</ul></div>` : ''}
       <div class="card">
         <div class="card-head">${esc(it.label === '프롬프트' ? 'PROMPT' : it.label)}<span class="sp"></span>
           <button class="btn" data-act="reset">${ICON_RESET}입력 지우기</button>
