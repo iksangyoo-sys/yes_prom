@@ -239,8 +239,8 @@
   <nav class="branch-tabs"><a href="../corp/index.html">기업용</a><a href="../public/index.html">공공용</a><a href="../custom/index.html" class="on">맞춤형</a></nav>
   <div class="search"><input id="q" type="search" placeholder="맞춤형 프롬프트 검색"></div>
   <div class="brand" onclick="location.hash=''">
-    <b>AI시대의 보고서 리터러시<span class="branch-badge">맞춤형</span></b>
-    <span id="tagline">부서 업무 스킬 · 기관 업무용 프롬프트</span>
+    <b>리터러시<span class="branch-badge">맞춤형</span></b>
+    <span id="tagline">부서 업무 스킬 · 양식 만들기 프롬프트</span>
   </div>
   <nav id="nav"></nav>
 </aside>
@@ -256,7 +256,7 @@
   const KEY = 'yes_prom_custom_261216';
   const isPrompt = it => it.label === '프롬프트';
   const nPrompts = SECS.reduce((n, s) => n + s.chapters.reduce((m, ch) => m + ch.items.filter(isPrompt).length, 0), 0);
-  const TAGLINE = `부서 업무 스킬과 기관 업무용 프롬프트 ${nPrompts}개를 골라 쓰기`;
+  const TAGLINE = `부서 업무 스킬과 양식 만들기 프롬프트 ${nPrompts}개를 골라 쓰기`;
   document.getElementById('tagline').textContent = TAGLINE;
   const ICON_DOC = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/><path d="M8 13h8M8 17h8M8 9h2"/></svg>';
   const ICON_DIR = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg>';
