@@ -247,6 +247,8 @@ def depart_section(common, blocks):
              "append": "common",
              "tip": "정부 부처의 전략목표 성과분석 보고서가 쓰는 순서(성과지표 개요 → 측정결과 → 성과분석 → 향후 추진계획)를 부서 업무에 옮긴 프롬프트입니다. 지난 결과 파일이 없으면 이번 결과만으로 지표 정의와 다음 조치까지만 만듭니다."},
         ]
+        # 순서: 바로 요청 → 기준값 바꿔 돌리기 → 성과 리뷰 → 스킬 직접 만들기(만드는 사람용은 맨 끝)
+        items = [items[0], items[1], items[3], items[2]]
         ch["items"] = items
         chaps.append(ch)
     return {"key": "depart", "name": "부서별 업무 스킬", "desc": "제조회사 10개 부서의 반복 업무를 koreport-depart 스킬로 처리하고, 결과를 성과 리뷰로 보고하는 프롬프트",
