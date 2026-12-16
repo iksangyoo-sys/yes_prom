@@ -158,6 +158,10 @@
 
   .navsec { padding: 14px 18px 6px; font-size: 11.5px; font-weight: 800; letter-spacing: 1.5px; color: var(--accent); border-top: 1px solid #0a1f33; }
   .navsec:first-child { border-top: 0; padding-top: 4px; }
+  .navsub { padding: 8px 18px 4px 22px; font-size: 13px; font-weight: 700; color: #c4ceda; }
+  .navsub a { color: inherit; text-decoration: none; }
+  .navsub a:hover { color: #fff; }
+  h3.subsec { color: #fff; font-size: 17px; margin: 22px 0 4px; }
   .goals { margin: 0 0 22px; background: #142030; border: 1px solid var(--line); border-radius: 10px; padding: 12px 16px; color: #c4ceda; font-size: 14px; }
   .goals b { color: var(--accent); font-size: 12.5px; letter-spacing: 1px; display: block; margin-bottom: 4px; }
   .goals ul { margin: 0; padding-left: 18px; }
@@ -243,10 +247,12 @@
 <main id="main"><div class="wrap" id="view"></div></main>
 <div class="toast" id="toast"></div>
 
-<script src="prompts.js?v=261216-1"></script>
+<script src="prompts.js?v=261216-2"></script>
 <script>
 (function () {
   const SECS = window.CUSTOM_DATA || [];
+  const GROUPS = window.CUSTOM_GROUPS || [];
+  const groupOf = sec => sec.group ? GROUPS.find(g => g.key === sec.group) : null;
   const KEY = 'yes_prom_custom_261216';
   const isPrompt = it => it.label === '프롬프트';
   const nPrompts = SECS.reduce((n, s) => n + s.chapters.reduce((m, ch) => m + ch.items.filter(isPrompt).length, 0), 0);
@@ -277,6 +283,7 @@
   function renderNav(query) {
     const q = (query || '').trim().toLowerCase();
     const cur = currentId();
+    let lastGroup = null;
     nav.innerHTML = SECS.map((sec, si) => {
       const chs = sec.chapters.map((ch, ci) => {
         const key = si + '-' + ci;
@@ -289,7 +296,12 @@
           <ul>${items.map(({ it, ii }) => `<li><a href="#/${it.id}" class="${it.id === cur ? 'active' : ''}">${ICON_DOC}<span>${ii + 1}. ${esc(it.title)}</span></a></li>`).join('')}</ul>
         </div>`;
       }).join('');
-      return chs ? `<div class="navsec"><a href="#/sec/${sec.key}">${esc(sec.name)}</a></div>${chs}` : '';
+      if (!chs) return '';
+      const g = groupOf(sec);
+      if (!g) { lastGroup = null; return `<div class="navsec"><a href="#/sec/${sec.key}">${esc(sec.name)}</a></div>${chs}`; }
+      const head = lastGroup === g.key ? '' : `<div class="navsec"><a href="#/sec/${g.key}">${esc(g.name)}</a></div>`;
+      lastGroup = g.key;
+      return `${head}<div class="navsub"><a href="#/sec/${sec.key}">${esc(sec.name)}</a></div>${chs}`;
     }).join('') || '<p style="padding:12px 18px;color:var(--muted)">검색 결과가 없습니다.</p>';
   }
 
@@ -330,13 +342,33 @@
         <li>왼쪽 목차에서 묶음과 프롬프트를 고르세요.</li>
         <li><span class="f" style="min-width:0">점선 박스</span> 는 여러분이 직접 채우는 칸입니다. 비워 두면 예시 값이 그대로 복사되고, 선택 칸은 빠집니다.</li>
         <li>‘복사’ 버튼을 누르면 채운 내용까지 합쳐 프롬프트가 복사됩니다.</li>
-        <li>부서별 업무 스킬은 먼저 <a href="#/dp-00-install" style="color:var(--accent)">스킬 10개를 설치</a>한 뒤, 부서 파일을 올리고 ‘바로 요청’ 프롬프트를 보내세요.</li>
+        <li>부서별 업무 스킬은 <a href="https://github.com/iksangyoo-sys/koreport-depart" target="_blank" rel="noopener" style="color:var(--accent)">koreport-depart 스킬 10개</a>를 설치(<code>npx skills add iksangyoo-sys/koreport-depart</code>, claude.ai는 저장소 zip 업로드)한 뒤, 부서 파일을 올리고 ‘바로 요청’ 프롬프트를 보내세요.</li>
       </ul>
-      ${SECS.map(sec => `<h2>${esc(sec.name)}</h2><p class="sec-desc">${esc(sec.desc)}</p><div class="grid">${sec.chapters.map(card).join('')}</div>`).join('')}`;
+      ${homeBlocks()}`;
+  }
+  function secBlock(sec, tag) {
+    return `<${tag}${tag === 'h3' ? ' class="subsec"' : ''}><a href="#/sec/${sec.key}" style="color:inherit;text-decoration:none">${esc(sec.name)}</a></${tag}><p class="sec-desc">${esc(sec.desc)}</p><div class="grid">${sec.chapters.map(card).join('')}</div>`;
+  }
+  function homeBlocks() {
+    const done = new Set();
+    return SECS.map(sec => {
+      const g = groupOf(sec);
+      if (!g) return secBlock(sec, 'h2');
+      if (done.has(g.key)) return '';
+      done.add(g.key);
+      return `<h2><a href="#/sec/${g.key}" style="color:inherit;text-decoration:none">${esc(g.name)}</a></h2><p class="sec-desc">${esc(g.desc)}</p>` + SECS.filter(s => s.group === g.key).map(s => secBlock(s, 'h3')).join('');
+    }).join('');
   }
   function renderSec(sec) {
     document.title = sec.name + ' · 맞춤형';
-    view.innerHTML = `<div class="crumb"><a href="#" style="color:var(--muted)">맞춤형</a></div><h1>${esc(sec.name)}</h1><p class="sub">${esc(sec.desc)}</p><div class="grid">${sec.chapters.map(card).join('')}</div>`;
+    const g = groupOf(sec);
+    const crumb = `<a href="#" style="color:var(--muted)">맞춤형</a>` + (g ? ` · <a href="#/sec/${g.key}" style="color:var(--muted)">${esc(g.name)}</a>` : '');
+    const repo = sec.link ? `<p style="margin:-10px 0 18px"><a class="page-open" href="${esc(sec.link)}" target="_blank" rel="noopener">저장소 열기 ↗ ${esc(sec.link.replace('https://', ''))}</a></p>` : '';
+    view.innerHTML = `<div class="crumb">${crumb}</div><h1>${esc(sec.name)}</h1><p class="sub">${esc(sec.desc)}</p>${repo}<div class="grid">${sec.chapters.map(card).join('')}</div>`;
+  }
+  function renderGroup(g) {
+    document.title = g.name + ' · 맞춤형';
+    view.innerHTML = `<div class="crumb"><a href="#" style="color:var(--muted)">맞춤형</a></div><h1>${esc(g.name)}</h1><p class="sub">${esc(g.desc)}</p>` + SECS.filter(s => s.group === g.key).map(s => secBlock(s, 'h3')).join('');
   }
 
   function renderItem(idx) {
@@ -349,10 +381,10 @@
       return `<div class="pt"><div class="n">${esc(m[1])}</div><div class="t">${esc(m[2])}</div><div class="d">${esc(desc)}</div></div>`;
     }).join('');
     const hint = it.append === 'common'
-      ? `✍️ 복사하면 맨 끝에 <a href="#/dp-00-rules" style="color:var(--accent)">[공통 규칙] 1~10</a>이 자동으로 붙습니다. 부서 파일을 함께 올려 보내세요.`
+      ? `✍️ 복사하면 맨 끝에 <a href="https://github.com/iksangyoo-sys/koreport-depart/blob/main/shared/common-rules.md" target="_blank" rel="noopener" style="color:var(--accent)">[공통 규칙] 1~12</a>가 자동으로 붙습니다. 부서 파일을 함께 올려 보내세요.`
       : '✍️ 점선 박스를 클릭해 직접 채운 뒤 복사할 수 있어요. 비워 둔 칸은 예시 값으로 복사되고, 입력한 내용은 이 브라우저에만 저장됩니다.';
     view.innerHTML = `
-      <div class="crumb"><a href="#/sec/${sec.key}" style="color:var(--muted)">${esc(sec.name)}</a> · ${esc(ch.title)} · ${ii + 1}/${ch.items.length}</div>
+      <div class="crumb">${groupOf(sec) ? `<a href="#/sec/${groupOf(sec).key}" style="color:var(--muted)">${esc(groupOf(sec).name)}</a> · ` : ''}<a href="#/sec/${sec.key}" style="color:var(--muted)">${esc(sec.name)}</a> · ${esc(ch.title)} · ${ii + 1}/${ch.items.length}</div>
       <h1>${esc(it.title)}</h1>
       ${it.sub ? `<p class="sub">${esc(it.sub)}</p>` : ''}
       ${ch.goals && ii === 0 ? `<div class="goals"><b>${sec.key === 'depart' ? '독자와 결정' : '이럴 때'}</b><ul>${ch.goals.map(g => `<li>${esc(g)}</li>`).join('')}</ul></div>` : ''}
@@ -446,7 +478,8 @@
     }
     const id = currentId(), sk = currentSec();
     const sec = sk && SECS.find(s => s.key === sk);
-    if (id != null) renderItem(byId[id]); else if (sec) renderSec(sec); else renderHome();
+    const grp = sk && GROUPS.find(g => g.key === sk);
+    if (id != null) renderItem(byId[id]); else if (sec) renderSec(sec); else if (grp) renderGroup(grp); else renderHome();
     renderNav(qInput.value);
     document.getElementById('main').scrollTop = 0; window.scrollTo(0, 0);
     const a = nav.querySelector('a.active');
