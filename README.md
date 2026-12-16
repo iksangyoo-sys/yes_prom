@@ -13,9 +13,11 @@ yes-prom-site/
 ├── public/             # 공공용 (신규)
 │   ├── index.html
 │   └── prompts.js      # tools/build_public.py 로 생성
-├── custom/             # 맞춤형 (기존 페이지 재배치)
+├── custom/             # 맞춤형 (기업용과 같은 골라 쓰는 화면)
 │   ├── index.html
-│   └── child-center.html
+│   ├── prompts.js      # tools/build_custom.py 로 생성
+│   ├── child-center.html    # 지역아동센터 원본(데이터 출처, 단독으로도 열림)
+│   └── welfare-center.html  # 복지센터 원본(데이터 출처, 단독으로도 열림)
 └── README.md
 ```
 
@@ -25,7 +27,7 @@ yes-prom-site/
 |------|------|-----------|
 | 기업용 | 기존 yes_prom 문구 그대로, 경로만 `/corp/` | 가로형 장표 (`/koreport-skill`) |
 | 공공용 | `공공기관보고서` MD + goreport-skill 구조로 **신규** | A4 **세로** 개조식 (`/goreport-skill`) |
-| 맞춤형 | 기존 custom 페이지 그대로, 경로만 `/custom/` | (페이지별) |
+| 맞춤형 | 부서별 업무 스킬(koreport-depart 10개)·지역아동센터·복지센터를 기업용과 같은 목차·복사 화면으로 | (묶음별) |
 
 공공용은 기업용 문장·예시를 복사하지 않는다. 
 
@@ -34,8 +36,17 @@ yes-prom-site/
 | 이전 (Pages) | 이후 (이 트리) |
 |--------------|----------------|
 | `/#/4` (기업 프롬프트) | `/corp/index.html#/4` |
-| `/#/page/child-center` | `/custom/index.html#/page/child-center` 또는 `/custom/child-center.html` |
+| `/#/page/child-center` | `/custom/index.html#/cc-00` (옛 `#/page/<페이지>/exN` 주소는 새 항목으로 자동 이동) |
 | (없음) | `/public/index.html#/<id>` |
+
+## 맞춤형 프롬프트 고치기 (2026-12-16)
+
+맞춤형은 묶음 셋(기업용의 '본편 12화'와 같은 계층)으로 된 골라 쓰는 화면이다.
+
+- **부서별 업무 스킬**: [koreport-depart](https://github.com/iksangyoo-sys/koreport-depart) 10개 부서마다 ① 바로 요청 ② 기준값 바꿔 돌리기 ③ 스킬 직접 만들기(복사하면 공통 규칙 1~10이 끝에 붙음). 00. 시작하기에 설치·확인·공통 규칙.
+- **지역아동센터 / 사회복지관·복지센터**: 원본 HTML의 아티팩트 프롬프트를 유형(문서형·체크리스트·계산기·보드)별 묶음으로. `[ ]`는 점선 빈칸이 되고, 비워 두면 원문 그대로 복사된다.
+
+다시 만들기: `python3 tools/build_custom.py <00_스킬만들기_시연프롬프트_모음집.txt>` (모음집의 [공통 규칙]·[① 스킬 만들기]만 읽고 [③ 강사 확인]은 싣지 않는다). 부서별 바로 요청 문안과 매개변수 기본값은 스크립트의 `DEPTS` 표에 있고, koreport-depart 각 SKILL.md 매개변수 표와 맞춘다. 고친 뒤 `custom/index.html`의 `prompts.js?v=...` 꼬리표를 올린다.
 
 ## 공공용 프롬프트 고치기
 
