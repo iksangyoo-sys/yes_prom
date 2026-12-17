@@ -25,7 +25,7 @@ python3 -m http.server 8000
 | 파일 | 내용 |
 | --- | --- |
 | `index.html` | 화면 (사이드바 목차, 프롬프트 카드, 복사 기능) |
-| `prompts.js` | 프롬프트 데이터 (본편 12화 + 실전 14개, 132개 프롬프트 + 기본정보 블록). 2026-12-13에 책 원고·강의 교안을 근거로 보강·추가함(id 1000 이상이 추가분, 내역은 `CHANGELOG_261213.md`). 2026-12-16에 koreport-skill·koreport-revise 새 원칙으로 56개 항목 개정(교정 프롬프트는 `/koreport-revise` 호출, 내역은 `CHANGELOG_261216.md`). |
+| `prompts.js` | 프롬프트 데이터 (본편 12화 + 실전 14개, 132개 프롬프트 + 기본정보 블록). 2026-12-13에 책 원고·강의 교안을 근거로 보강·추가함(id 1000 이상이 추가분, 내역은 `CHANGELOG_261213.md`). 2026-12-16에 koreport-skill·koreport-revise 새 원칙으로 56개 항목 개정(교정 프롬프트는 `/koreport-revise` 호출, 내역은 `CHANGELOG_261216.md`). 2026-12-17에 실습 사례에 묶인 조건(단락 번호·고정 순서·도메인 용어)을 일반 규칙으로 바꿔 24개 항목 개정(내역은 `CHANGELOG_261217.md`). |
 | `custom/` | 맞춤형(부서별 업무 스킬·지역아동센터·복지센터). 기업용과 같은 골라 쓰는 화면이며 데이터는 `tools/build_custom.py`가 만든 `custom/prompts.js` |
 | `tools/build_data.py` | PPTX 교안에서 `prompts.js`를 다시 만드는 스크립트 |
 
