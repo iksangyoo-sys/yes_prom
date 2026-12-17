@@ -18,6 +18,8 @@ import json
 import re
 from pathlib import Path
 
+from paramize import paramize_items  # 고정 숫자 → [예 N] 입력칸
+
 OUT = Path(__file__).resolve().parent.parent / "public" / "prompts.js"
 
 FIELD = re.compile(r"\{\{(.*?)\}\}")
@@ -1184,6 +1186,7 @@ DATA.append(C("[교정2] 결재 대비·최종 점검", SEC_REV, [
 def main():
     ids = [it["id"] for ch in DATA for it in ch["items"]]
     assert len(ids) == len(set(ids)), "id 중복"
+    paramize_items(DATA)
     head = ("// 공공용 PROMPT_DATA — tools/build_public.py 로 생성(직접 고치지 말 것)\n"
             "// 근거: 공공기관 보고서 작성 매뉴얼·기획실무 교재, 현업 보고서 교정 의견·교정본,\n"
             "//       정부 부처 성과분석 보고서(일반화해 반영, 원문·실명 미수록), goreport-skill\n")

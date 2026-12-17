@@ -19,6 +19,8 @@ import re
 import sys
 from pathlib import Path
 
+from paramize import paramize_items  # 고정 숫자 → [예 N] 입력칸
+
 ROOT = Path(__file__).resolve().parent.parent
 OUT = ROOT / "custom" / "prompts.js"
 
@@ -466,6 +468,7 @@ def main():
     ]
     groups = [{"key": "forms", "name": "양식 만들기 사례",
                "desc": "기관 업무 양식(회의록·공문·보고서·정산표·현황판)을 AI 아티팩트로 만드는 프롬프트. 기관 유형별 사례"}]
+    paramize_items(data)
     ids = [it["id"] for sec in data for ch in sec["chapters"] for it in ch["items"]]
     assert len(ids) == len(set(ids)), "id 중복"
     OUT.write_text("// tools/build_custom.py 로 생성(직접 고치지 말 것)\nwindow.CUSTOM_DATA = "

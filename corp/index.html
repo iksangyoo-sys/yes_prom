@@ -238,7 +238,7 @@
 <main id="main"><div class="wrap" id="view"></div></main>
 <div class="toast" id="toast"></div>
 
-<script src="prompts.js?v=261217-1"></script>
+<script src="prompts.js?v=261217-2"></script>
 <script src="../search-index.js?v=261213-4"></script>
 <script src="../search.js?v=261213-4"></script>
 <script>
@@ -320,7 +320,7 @@
       if (typeof seg === 'string') return esc(seg).replace(/\[[^\]]*\]/g, m => `<span class="mark">${m}</span>`);
       const k = `${KEY}:${it.id}:${key}:${si}`;
       const v = store.get(k);
-      return `<span class="f${v ? ' filled' : ''}" contenteditable="plaintext-only" spellcheck="false" data-key="${k}" data-ph="${esc(seg.f || '직접 입력')}">${esc(v)}</span>`;
+      return `<span class="f${v ? ' filled' : ''}" contenteditable="plaintext-only" spellcheck="false" data-key="${k}"${seg.ln ? ` data-ln="${esc(seg.ln)}"` : ''} data-ph="${esc(seg.f || '직접 입력')}">${esc(v)}</span>`;
     }).join('');
   }
 
@@ -411,6 +411,11 @@
     if (!v) f.textContent = '';
     f.classList.toggle('filled', !!v);
     store.set(f.dataset.key, v);
+    // 같은 수(ln)를 쓰는 칸은 함께 바꾼다. 예: '질문 [예 3]개'가 두 번 나오면 한 곳만 고쳐도 둘 다
+    if (f.dataset.ln) view.querySelectorAll('.f[data-ln]').forEach(o => {
+      if (o === f || o.dataset.ln !== f.dataset.ln) return;
+      o.textContent = v; o.classList.toggle('filled', !!v); store.set(o.dataset.key, v);
+    });
   });
   view.addEventListener('click', async e => {
     const b = e.target.closest('[data-act]');
