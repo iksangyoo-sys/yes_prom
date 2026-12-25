@@ -21,7 +21,9 @@ import re
 import sys
 
 UNITS = ("개월|개씩|개|단어|줄씩|줄|글자|자|쪽|페이지|장|문장|가지|곳|분|초|건|회|명|시간|"
-         "일|주|배|단락|문단|항목|열|행|칸|%p|%")
+         "영업일|일|주|년|배|단락|문단|문항|항목|열|행|칸|쌍|안|종|색|점|로트|℃|%p|%")
+# 기간·기준값 단위는 1이어도 값이다(1년 이상, 1영업일 전). 나머지 단위의 1은 '하나'라서 두지 않는다
+VALUE_UNITS = {"개월", "영업일", "일", "주", "년", "시간", "분", "초", "%", "%p", "점", "℃"}
 AFTER = ("씩|이내|안팎|이상|이하|내외|정도|까지|미만|초과|으로|로|를|을|와|과|가|이|는|은|의|만|"
          "짜리|에|도|마다|당|전|후|간|째|분|치|씩만|도록")
 NUM = re.compile(
@@ -47,6 +49,30 @@ KEEP = [
     "10명 이상)", "약 20명", "아이디어 20개",        # 괄호 속 예시 값
     "1매·2~3쪽", "5분 안건이면 1~2쪽",              # 분량 보기·환산 예
     "이유 3줄(□ 1개 + ○ 2~3개",                     # 3줄 = □ 1 + ○ 2~3
+    "20년 넘게",                                    # 역할 설정 문구
+    "밖 1점", "연속 8점", "하락 6점", "3점 중 2점",  # 관리도 판정 규칙(통계 표준)
+    "4요소 중",                                     # Form 4요소(바로 앞 줄에 ①~④)
+    "1주차", "1개월차", "1일차",
+]
+
+# 단위가 없거나 식·금액·시각이라 위 규칙으로 못 잡는 기준값: (정규식, 각 묶음의 이름). 묶음이 칸이 된다
+FORCE = [
+    (r"잘된 점 (\d+), 안 된 점 (\d+)", ["잘된점", "안된점"]),
+    (r"이번 주 ≥ \S+주 전 × (\d+(?:\.\d+)?)", ["상승배수"]),
+    (r"이번 주 ≤ \S+주 전 × (\d+(?:\.\d+)?)", ["하락배수"]),
+    (r"이번 주 출하 × (\d+) −", ["재고주수목표"]),
+    (r"가격 (\d+) / 납기 (\d+) / 품질·이력 (\d+) / 결제 (\d+)", ["가격", "납기", "품질", "결제"]),
+    (r"(\d{1,3}(?:,\d{3})+)원", [None]),
+    (r"심야 (\d\d:\d\d~\d\d:\d\d)", ["심야"]),
+    (r"근무 시간: (\d\d:\d\d~\d\d:\d\d)", ["근무시간"]),
+    (r"박스 (\d+~\d+) \+", ["박스"]),
+    (r"Top (\d+)", ["Top"]),
+    (r"\((\d+)단계 기본, 필요하면 (\d+)단계\)", ["기본단계", "최대단계"]),
+    (r"첫 (\d+)단계", ["첫단계"]),
+    (r"관찰\) (\d+)개 이상", ["사실수"]),
+    (r"약한 (\d+)요소", ["약한요소"]),
+    (r"\+(\d+)℃", ["온도편차"]),
+    (r"±(\d+\.\d+)%", ["허용오차"]),
 ]
 
 # 숫자를 칸으로 바꾸면 식이 어긋나는 곳은 먼저 말을 바꾼다
@@ -64,7 +90,10 @@ def _list_count(s):
 def _skip(seg, m, n_lo, n_hi):
     a, b = m.start(), m.end()
     unit = m.group(2)
-    if n_hi is None and n_lo == 1:
+    if n_hi is None and n_lo == 1 and unit not in VALUE_UNITS:
+        return True
+    # 선택지 이름: '| 1안 | 2안 |', '1안·2안'
+    if unit == "안" and (seg[b:b + 2].strip()[:1] in ("|", "·") or seg[:a].rstrip().endswith("|")):
         return True
     if unit == "단계":
         return True
@@ -111,13 +140,40 @@ def _skip(seg, m, n_lo, n_hi):
     return False
 
 
+def _force(line):
+    out = []
+    for seg in line:
+        if not isinstance(seg, str):
+            out.append(seg)
+            continue
+        for a, b in REWRITE.items():
+            seg = seg.replace(a, b)
+        parts = [seg]
+        for pat, names in FORCE:
+            nxt = []
+            for p in parts:
+                if not isinstance(p, str):
+                    nxt.append(p)
+                    continue
+                pos = 0
+                for m in re.finditer(pat, p):
+                    for gi, name in enumerate(names, 1):
+                        if m.start(gi) > pos:
+                            nxt.append(p[pos:m.start(gi)])
+                        v = m.group(gi)
+                        nxt.append({"f": f"예 {v}", "ln": f"{name or ''}{v}"})
+                        pos = m.end(gi)
+                if pos < len(p):
+                    nxt.append(p[pos:])
+            parts = nxt
+        out.extend(parts)
+    return out
+
+
 def paramize_line(line, linked=()):
     """linked: 같은 항목에서 이미 칸이 된 '수+단위'. 따옴표 안이라도 이것과 같으면 함께 칸으로 바꾼다."""
     out = []
-    for seg in line:
-        if isinstance(seg, str):
-            for a, b in REWRITE.items():
-                seg = seg.replace(a, b)
+    for seg in _force(line):
         if not isinstance(seg, str):
             out.append(seg)
             continue
