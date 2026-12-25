@@ -19,6 +19,7 @@ import re
 from pathlib import Path
 
 from paramize import paramize_items  # 고정 숫자 → [예 N] 입력칸
+from skill_guide import public_guide  # 프롬프트마다 '함께 쓸 스킬' 안내
 
 OUT = Path(__file__).resolve().parent.parent / "public" / "prompts.js"
 
@@ -1187,6 +1188,7 @@ def main():
     ids = [it["id"] for ch in DATA for it in ch["items"]]
     assert len(ids) == len(set(ids)), "id 중복"
     paramize_items(DATA)
+    public_guide(DATA)
     head = ("// 공공용 PROMPT_DATA — tools/build_public.py 로 생성(직접 고치지 말 것)\n"
             "// 근거: 공공기관 보고서 작성 매뉴얼·기획실무 교재, 현업 보고서 교정 의견·교정본,\n"
             "//       정부 부처 성과분석 보고서(일반화해 반영, 원문·실명 미수록), goreport-skill\n")

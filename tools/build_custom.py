@@ -20,6 +20,7 @@ import sys
 from pathlib import Path
 
 from paramize import paramize_items  # 고정 숫자 → [예 N] 입력칸
+from skill_guide import depart_guide  # 프롬프트마다 '함께 쓸 스킬' 안내
 
 ROOT = Path(__file__).resolve().parent.parent
 OUT = ROOT / "custom" / "prompts.js"
@@ -370,6 +371,7 @@ def depart_section(common, blocks):
         ]
         # 순서: 바로 요청 → 기준값 바꿔 돌리기 → 성과 리뷰 → 스킬 직접 만들기(만드는 사람용은 맨 끝)
         items = [items[0], items[1], items[3], items[2]]
+        depart_guide(items, no, dept, skill)  # 프롬프트마다 '함께 쓸 스킬' 안내
         ch["items"] = items
         chaps.append(ch)
     return {"key": "depart", "name": "부서별 업무 스킬", "desc": f"제조회사 {len(DEPTS)}개 부서의 반복 업무를 koreport-depart 스킬로 처리하고, 결과를 성과 리뷰로 보고하는 프롬프트",

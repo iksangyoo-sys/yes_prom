@@ -121,6 +121,13 @@
   .pt .d { color: #c4ceda; font-size: 14px; }
   .notes { margin-top: 12px; white-space: pre-line; color: #c4ceda; font-size: 13.5px; background: #142030; border-radius: 10px; padding: 12px 16px; border: 1px solid var(--line); }
 
+  .skill {
+    margin: 0 0 18px; background: #10263a; border: 1px solid #2b4a68; border-radius: 10px;
+    padding: 12px 18px; line-height: 1.9; font-size: 14.5px; color: #d6e2ee;
+  }
+  .skill b { color: #fff; }
+  .skill .nm { color: var(--accent); font-weight: 800; }
+  .skill a { color: var(--accent); }
   .tip {
     display: flex; gap: 12px; align-items: flex-start; margin-top: 22px;
     background: #2a2416; border: 1px solid #5c4a1f; border-radius: 10px; padding: 14px 18px; color: #f1e2bd;
@@ -238,7 +245,7 @@
 <main id="main"><div class="wrap" id="view"></div></main>
 <div class="toast" id="toast"></div>
 
-<script src="prompts.js?v=261217-2"></script>
+<script src="prompts.js?v=261225-1"></script>
 <script src="../search-index.js?v=261213-4"></script>
 <script src="../search.js?v=261213-4"></script>
 <script>
@@ -335,6 +342,7 @@
         <li><span class="f" style="min-width:0">점선 박스</span> 는 여러분이 직접 채우는 칸입니다.</li>
         <li><span class="mark">[확인 필요]</span> 처럼 노란 대괄호는 AI가 답에 붙이는 표시이니 그대로 두세요.</li>
         <li>‘복사’ 버튼을 누르면 채운 내용까지 합쳐 프롬프트가 복사됩니다.</li>
+        <li>프롬프트마다 맨 위에 ‘함께 쓸 스킬’이 있습니다. 기획·초안·장표는 koreport-skill, 이미 쓴 초안의 진단·교정은 koreport-revise입니다. 스킬이 없으면 요청 줄의 스킬 이름만 지우고 쓰세요.</li>
         ${basic ? `<li>새 대화를 열면 <a href="#/${basic.id}" style="color:var(--accent)">기본정보 블록</a>을 먼저 보내고, 각 프롬프트를 이어서 보내세요.</li>` : ''}
       </ul>
       <h2>본편 12화</h2>
@@ -343,6 +351,22 @@
       <h2>실전 Tip</h2>
       <div class="grid">${DATA.filter(isPractice).map(card).join('')}</div>
       `;
+  }
+
+  // 함께 쓸 스킬 안내(복사 문안에는 넣지 않는다)
+  function skillBand(it) {
+    const s = it.skill;
+    if (!s) return '';
+    const go = id => {
+      const t = flat.find(x => String(x.it.id) === String(id));
+      return t ? ` <a href="#/${t.it.id}">‘${esc(t.it.title)}’</a>` : '';
+    };
+    const nm = s.use === '없음' ? '<b>없음</b>' : `<span class="nm">${esc(s.use)}</span>`;
+    return `<div class="skill">
+      <div>🧩 <b>함께 쓸 스킬:</b> ${nm}${s.why ? ` (${esc(s.why)})` : ''}</div>
+      ${s.next ? `<div>➡ <b>다음 단계:</b> ${esc(s.next)}${s.nextId ? go(s.nextId) : ''}</div>` : ''}
+      ${s.none ? `<div>💡 <b>${esc(s.noneLabel || '스킬이 없다면')}:</b> ${esc(s.none)}${s.noneId ? go(s.noneId) : ''}</div>` : ''}
+    </div>`;
   }
 
   function renderItem(idx) {
@@ -359,6 +383,7 @@
       <h1>${esc(it.title)}</h1>
       ${it.sub ? `<p class="sub">${esc(it.sub)}</p>` : ''}
       ${ch.goals && ii === 0 ? `<div class="goals"><b>이럴 때 쓰세요</b><ul>${ch.goals.map(g => `<li>${esc(g)}</li>`).join('')}</ul></div>` : ''}
+      ${skillBand(it)}
       <div class="card">
         <div class="card-head">${esc(it.label === '프롬프트' ? 'PROMPT' : it.label)}<span class="sp"></span>
           <button class="btn" data-act="reset">${ICON_RESET}입력 지우기</button>

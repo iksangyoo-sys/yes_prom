@@ -38,7 +38,7 @@ window.CUSTOM_DATA = [
 "k": "요청",
 "v": [
 [
-"이 회의자료, ",
+"/depart-planning-onepage로 이 회의자료, ",
 {
 "f": "보고 받는 사람 · 예: 대표",
 "d": "대표"
@@ -62,7 +62,16 @@ window.CUSTOM_DATA = [
 "tip": "스킬 이름을 부르지 않아도 작동합니다. 이렇게 말해도 됩니다: “회의자료 요약해 줘” · “원페이지로 정리해 줘” · “대표 보고용으로 줄여 줘”",
 "notes": [
 "결과 끝에는 항상 '확인 필요' 목록이 붙습니다. 자료에 없는 숫자·이름·날짜는 만들지 않으니, 목록을 보고 빠진 자료를 채워 다시 요청하세요."
-]
+],
+"skill": {
+"use": "depart-planning-onepage",
+"why": "기획 부서 업무 스킬",
+"next": "결과를 지난 결과와 비교해 보고할 때는 성과 리뷰 →",
+"nextId": "dp-01-review",
+"noneLabel": "스킬이 없다면",
+"none": "설치할 수 없으면 이 부서 스킬을 먼저 직접 만드세요 →",
+"noneId": "dp-01-make"
+}
 },
 {
 "id": "dp-01-param",
@@ -89,7 +98,7 @@ window.CUSTOM_DATA = [
 "k": "요청",
 "v": [
 [
-"이 회의자료, ",
+"/depart-planning-onepage로 이 회의자료, ",
 {
 "f": "보고 받는 사람 · 예: 대표",
 "d": "대표"
@@ -154,7 +163,16 @@ window.CUSTOM_DATA = [
 ]
 }
 ],
-"tip": "매개변수 기본값은 depart-planning-onepage 스킬의 SKILL.md 맨 앞 표와 같습니다."
+"tip": "매개변수 기본값은 depart-planning-onepage 스킬의 SKILL.md 맨 앞 표와 같습니다.",
+"skill": {
+"use": "depart-planning-onepage",
+"why": "기획 부서 업무 스킬",
+"next": "결과를 지난 결과와 비교해 보고할 때는 성과 리뷰 →",
+"nextId": "dp-01-review",
+"noneLabel": "스킬이 없다면",
+"none": "설치할 수 없으면 이 부서 스킬을 먼저 직접 만드세요 →",
+"noneId": "dp-01-make"
+}
 },
 {
 "id": "dp-01-review",
@@ -181,7 +199,7 @@ window.CUSTOM_DATA = [
 "k": "요청",
 "v": [
 [
-"이번 ",
+"/koreport-skill로 이번 ",
 {
 "f": "결과 · 예: 12월",
 "d": "이번 달"
@@ -255,7 +273,14 @@ window.CUSTOM_DATA = [
 }
 ],
 "append": "common",
-"tip": "지난 결과 파일이 없으면 이번 결과만으로 지표 정의와 다음 조치까지만 만듭니다."
+"tip": "지난 결과 파일이 없으면 이번 결과만으로 지표 정의와 다음 조치까지만 만듭니다.",
+"skill": {
+"use": "koreport-skill",
+"why": "성과 리뷰 장표",
+"next": "리뷰 문안을 결재 전에 다듬을 때는 /koreport-revise",
+"noneLabel": "스킬이 없다면",
+"none": "요청 줄에서 ‘/koreport-skill로’만 지우고 쓰세요."
+}
 },
 {
 "id": "dp-01-make",
@@ -426,7 +451,13 @@ window.CUSTOM_DATA = [
 }
 ],
 "append": "common",
-"tip": "이미 저장소의 스킬을 설치했다면 이 프롬프트는 필요 없습니다. 스킬을 설치할 수 없거나, 우리 회사 방식에 맞춘 스킬을 새로 만들 때 씁니다."
+"tip": "이미 저장소의 스킬을 설치했다면 이 프롬프트는 필요 없습니다. 스킬을 설치할 수 없거나, 우리 회사 방식에 맞춘 스킬을 새로 만들 때 씁니다.",
+"skill": {
+"use": "없음",
+"why": "이 프롬프트로 스킬을 새로 만듭니다",
+"next": "만든 스킬은 새 채팅에서 바로 요청 프롬프트로 확인 →",
+"nextId": "dp-01-run"
+}
 }
 ]
 },
@@ -462,6 +493,7 @@ window.CUSTOM_DATA = [
 "k": "요청",
 "v": [
 [
+"/depart-material-requirement로 ",
 {
 "f": "기간 · 예: 12월",
 "d": "12월"
@@ -485,7 +517,16 @@ window.CUSTOM_DATA = [
 "tip": "스킬 이름을 부르지 않아도 작동합니다. 이렇게 말해도 됩니다: “자재 소요량 뽑아 줘” · “발주 필요량 계산해 줘” · “부족한 자재 찾아 줘”",
 "notes": [
 "결과 끝에는 항상 '확인 필요' 목록이 붙습니다. 자료에 없는 숫자·이름·날짜는 만들지 않으니, 목록을 보고 빠진 자료를 채워 다시 요청하세요."
-]
+],
+"skill": {
+"use": "depart-material-requirement",
+"why": "자재 부서 업무 스킬",
+"next": "결과를 지난 결과와 비교해 보고할 때는 성과 리뷰 →",
+"nextId": "dp-02-review",
+"noneLabel": "스킬이 없다면",
+"none": "설치할 수 없으면 이 부서 스킬을 먼저 직접 만드세요 →",
+"noneId": "dp-02-make"
+}
 },
 {
 "id": "dp-02-param",
@@ -512,6 +553,7 @@ window.CUSTOM_DATA = [
 "k": "요청",
 "v": [
 [
+"/depart-material-requirement로 ",
 {
 "f": "기간 · 예: 12월",
 "d": "12월"
@@ -562,7 +604,16 @@ window.CUSTOM_DATA = [
 ]
 }
 ],
-"tip": "매개변수 기본값은 depart-material-requirement 스킬의 SKILL.md 맨 앞 표와 같습니다."
+"tip": "매개변수 기본값은 depart-material-requirement 스킬의 SKILL.md 맨 앞 표와 같습니다.",
+"skill": {
+"use": "depart-material-requirement",
+"why": "자재 부서 업무 스킬",
+"next": "결과를 지난 결과와 비교해 보고할 때는 성과 리뷰 →",
+"nextId": "dp-02-review",
+"noneLabel": "스킬이 없다면",
+"none": "설치할 수 없으면 이 부서 스킬을 먼저 직접 만드세요 →",
+"noneId": "dp-02-make"
+}
 },
 {
 "id": "dp-02-review",
@@ -589,7 +640,7 @@ window.CUSTOM_DATA = [
 "k": "요청",
 "v": [
 [
-"이번 ",
+"/koreport-skill로 이번 ",
 {
 "f": "결과 · 예: 12월",
 "d": "이번 달"
@@ -663,7 +714,14 @@ window.CUSTOM_DATA = [
 }
 ],
 "append": "common",
-"tip": "지난 결과 파일이 없으면 이번 결과만으로 지표 정의와 다음 조치까지만 만듭니다."
+"tip": "지난 결과 파일이 없으면 이번 결과만으로 지표 정의와 다음 조치까지만 만듭니다.",
+"skill": {
+"use": "koreport-skill",
+"why": "성과 리뷰 장표",
+"next": "리뷰 문안을 결재 전에 다듬을 때는 /koreport-revise",
+"noneLabel": "스킬이 없다면",
+"none": "요청 줄에서 ‘/koreport-skill로’만 지우고 쓰세요."
+}
 },
 {
 "id": "dp-02-make",
@@ -832,7 +890,13 @@ window.CUSTOM_DATA = [
 }
 ],
 "append": "common",
-"tip": "이미 저장소의 스킬을 설치했다면 이 프롬프트는 필요 없습니다. 스킬을 설치할 수 없거나, 우리 회사 방식에 맞춘 스킬을 새로 만들 때 씁니다."
+"tip": "이미 저장소의 스킬을 설치했다면 이 프롬프트는 필요 없습니다. 스킬을 설치할 수 없거나, 우리 회사 방식에 맞춘 스킬을 새로 만들 때 씁니다.",
+"skill": {
+"use": "없음",
+"why": "이 프롬프트로 스킬을 새로 만듭니다",
+"next": "만든 스킬은 새 채팅에서 바로 요청 프롬프트로 확인 →",
+"nextId": "dp-02-run"
+}
 }
 ]
 },
@@ -868,6 +932,7 @@ window.CUSTOM_DATA = [
 "k": "요청",
 "v": [
 [
+"/depart-inventory-grade로 ",
 {
 "f": "기간 · 예: 이번 주",
 "d": "이번 주"
@@ -891,7 +956,16 @@ window.CUSTOM_DATA = [
 "tip": "스킬 이름을 부르지 않아도 작동합니다. 이렇게 말해도 됩니다: “재고 진단해 줘” · “악성재고 찾아 줘” · “장기재고 정리 방안 줘”",
 "notes": [
 "결과 끝에는 항상 '확인 필요' 목록이 붙습니다. 자료에 없는 숫자·이름·날짜는 만들지 않으니, 목록을 보고 빠진 자료를 채워 다시 요청하세요."
-]
+],
+"skill": {
+"use": "depart-inventory-grade",
+"why": "재고 부서 업무 스킬",
+"next": "결과를 지난 결과와 비교해 보고할 때는 성과 리뷰 →",
+"nextId": "dp-03-review",
+"noneLabel": "스킬이 없다면",
+"none": "설치할 수 없으면 이 부서 스킬을 먼저 직접 만드세요 →",
+"noneId": "dp-03-make"
+}
 },
 {
 "id": "dp-03-param",
@@ -918,6 +992,7 @@ window.CUSTOM_DATA = [
 "k": "요청",
 "v": [
 [
+"/depart-inventory-grade로 ",
 {
 "f": "기간 · 예: 이번 주",
 "d": "이번 주"
@@ -975,7 +1050,16 @@ window.CUSTOM_DATA = [
 ]
 }
 ],
-"tip": "매개변수 기본값은 depart-inventory-grade 스킬의 SKILL.md 맨 앞 표와 같습니다."
+"tip": "매개변수 기본값은 depart-inventory-grade 스킬의 SKILL.md 맨 앞 표와 같습니다.",
+"skill": {
+"use": "depart-inventory-grade",
+"why": "재고 부서 업무 스킬",
+"next": "결과를 지난 결과와 비교해 보고할 때는 성과 리뷰 →",
+"nextId": "dp-03-review",
+"noneLabel": "스킬이 없다면",
+"none": "설치할 수 없으면 이 부서 스킬을 먼저 직접 만드세요 →",
+"noneId": "dp-03-make"
+}
 },
 {
 "id": "dp-03-review",
@@ -1002,7 +1086,7 @@ window.CUSTOM_DATA = [
 "k": "요청",
 "v": [
 [
-"이번 ",
+"/koreport-skill로 이번 ",
 {
 "f": "결과 · 예: 12월",
 "d": "이번 달"
@@ -1076,7 +1160,14 @@ window.CUSTOM_DATA = [
 }
 ],
 "append": "common",
-"tip": "지난 결과 파일이 없으면 이번 결과만으로 지표 정의와 다음 조치까지만 만듭니다."
+"tip": "지난 결과 파일이 없으면 이번 결과만으로 지표 정의와 다음 조치까지만 만듭니다.",
+"skill": {
+"use": "koreport-skill",
+"why": "성과 리뷰 장표",
+"next": "리뷰 문안을 결재 전에 다듬을 때는 /koreport-revise",
+"noneLabel": "스킬이 없다면",
+"none": "요청 줄에서 ‘/koreport-skill로’만 지우고 쓰세요."
+}
 },
 {
 "id": "dp-03-make",
@@ -1252,7 +1343,13 @@ window.CUSTOM_DATA = [
 }
 ],
 "append": "common",
-"tip": "이미 저장소의 스킬을 설치했다면 이 프롬프트는 필요 없습니다. 스킬을 설치할 수 없거나, 우리 회사 방식에 맞춘 스킬을 새로 만들 때 씁니다."
+"tip": "이미 저장소의 스킬을 설치했다면 이 프롬프트는 필요 없습니다. 스킬을 설치할 수 없거나, 우리 회사 방식에 맞춘 스킬을 새로 만들 때 씁니다.",
+"skill": {
+"use": "없음",
+"why": "이 프롬프트로 스킬을 새로 만듭니다",
+"next": "만든 스킬은 새 채팅에서 바로 요청 프롬프트로 확인 →",
+"nextId": "dp-03-run"
+}
 }
 ]
 },
@@ -1288,6 +1385,7 @@ window.CUSTOM_DATA = [
 "k": "요청",
 "v": [
 [
+"/depart-logistics-shipping로 ",
 {
 "f": "언제 · 예: 오늘 아침",
 "d": "오늘 아침"
@@ -1311,7 +1409,16 @@ window.CUSTOM_DATA = [
 "tip": "스킬 이름을 부르지 않아도 작동합니다. 이렇게 말해도 됩니다: “납품요청 정리해 줘” · “출하지시서 만들어 줘” · “오늘 출하 메일 정리해 줘”",
 "notes": [
 "결과 끝에는 항상 '확인 필요' 목록이 붙습니다. 자료에 없는 숫자·이름·날짜는 만들지 않으니, 목록을 보고 빠진 자료를 채워 다시 요청하세요."
-]
+],
+"skill": {
+"use": "depart-logistics-shipping",
+"why": "물류 부서 업무 스킬",
+"next": "결과를 지난 결과와 비교해 보고할 때는 성과 리뷰 →",
+"nextId": "dp-04-review",
+"noneLabel": "스킬이 없다면",
+"none": "설치할 수 없으면 이 부서 스킬을 먼저 직접 만드세요 →",
+"noneId": "dp-04-make"
+}
 },
 {
 "id": "dp-04-param",
@@ -1338,6 +1445,7 @@ window.CUSTOM_DATA = [
 "k": "요청",
 "v": [
 [
+"/depart-logistics-shipping로 ",
 {
 "f": "언제 · 예: 오늘 아침",
 "d": "오늘 아침"
@@ -1388,7 +1496,16 @@ window.CUSTOM_DATA = [
 ]
 }
 ],
-"tip": "매개변수 기본값은 depart-logistics-shipping 스킬의 SKILL.md 맨 앞 표와 같습니다."
+"tip": "매개변수 기본값은 depart-logistics-shipping 스킬의 SKILL.md 맨 앞 표와 같습니다.",
+"skill": {
+"use": "depart-logistics-shipping",
+"why": "물류 부서 업무 스킬",
+"next": "결과를 지난 결과와 비교해 보고할 때는 성과 리뷰 →",
+"nextId": "dp-04-review",
+"noneLabel": "스킬이 없다면",
+"none": "설치할 수 없으면 이 부서 스킬을 먼저 직접 만드세요 →",
+"noneId": "dp-04-make"
+}
 },
 {
 "id": "dp-04-review",
@@ -1415,7 +1532,7 @@ window.CUSTOM_DATA = [
 "k": "요청",
 "v": [
 [
-"이번 ",
+"/koreport-skill로 이번 ",
 {
 "f": "결과 · 예: 12월",
 "d": "이번 달"
@@ -1489,7 +1606,14 @@ window.CUSTOM_DATA = [
 }
 ],
 "append": "common",
-"tip": "지난 결과 파일이 없으면 이번 결과만으로 지표 정의와 다음 조치까지만 만듭니다."
+"tip": "지난 결과 파일이 없으면 이번 결과만으로 지표 정의와 다음 조치까지만 만듭니다.",
+"skill": {
+"use": "koreport-skill",
+"why": "성과 리뷰 장표",
+"next": "리뷰 문안을 결재 전에 다듬을 때는 /koreport-revise",
+"noneLabel": "스킬이 없다면",
+"none": "요청 줄에서 ‘/koreport-skill로’만 지우고 쓰세요."
+}
 },
 {
 "id": "dp-04-make",
@@ -1619,7 +1743,13 @@ window.CUSTOM_DATA = [
 }
 ],
 "append": "common",
-"tip": "이미 저장소의 스킬을 설치했다면 이 프롬프트는 필요 없습니다. 스킬을 설치할 수 없거나, 우리 회사 방식에 맞춘 스킬을 새로 만들 때 씁니다."
+"tip": "이미 저장소의 스킬을 설치했다면 이 프롬프트는 필요 없습니다. 스킬을 설치할 수 없거나, 우리 회사 방식에 맞춘 스킬을 새로 만들 때 씁니다.",
+"skill": {
+"use": "없음",
+"why": "이 프롬프트로 스킬을 새로 만듭니다",
+"next": "만든 스킬은 새 채팅에서 바로 요청 프롬프트로 확인 →",
+"nextId": "dp-04-run"
+}
 }
 ]
 },
@@ -1655,6 +1785,7 @@ window.CUSTOM_DATA = [
 "k": "요청",
 "v": [
 [
+"/depart-trade-docs-check로 ",
 {
 "f": "서류 범위 · 예: 이번 선적",
 "d": "이번 선적"
@@ -1678,7 +1809,16 @@ window.CUSTOM_DATA = [
 "tip": "스킬 이름을 부르지 않아도 작동합니다. 이렇게 말해도 됩니다: “선적서류 검증해 줘” · “PO CI PL 대조해 줘” · “통관 전에 서류 확인해 줘”",
 "notes": [
 "결과 끝에는 항상 '확인 필요' 목록이 붙습니다. 자료에 없는 숫자·이름·날짜는 만들지 않으니, 목록을 보고 빠진 자료를 채워 다시 요청하세요."
-]
+],
+"skill": {
+"use": "depart-trade-docs-check",
+"why": "무역 부서 업무 스킬",
+"next": "결과를 지난 결과와 비교해 보고할 때는 성과 리뷰 →",
+"nextId": "dp-05-review",
+"noneLabel": "스킬이 없다면",
+"none": "설치할 수 없으면 이 부서 스킬을 먼저 직접 만드세요 →",
+"noneId": "dp-05-make"
+}
 },
 {
 "id": "dp-05-param",
@@ -1705,6 +1845,7 @@ window.CUSTOM_DATA = [
 "k": "요청",
 "v": [
 [
+"/depart-trade-docs-check로 ",
 {
 "f": "서류 범위 · 예: 이번 선적",
 "d": "이번 선적"
@@ -1755,7 +1896,16 @@ window.CUSTOM_DATA = [
 ]
 }
 ],
-"tip": "매개변수 기본값은 depart-trade-docs-check 스킬의 SKILL.md 맨 앞 표와 같습니다."
+"tip": "매개변수 기본값은 depart-trade-docs-check 스킬의 SKILL.md 맨 앞 표와 같습니다.",
+"skill": {
+"use": "depart-trade-docs-check",
+"why": "무역 부서 업무 스킬",
+"next": "결과를 지난 결과와 비교해 보고할 때는 성과 리뷰 →",
+"nextId": "dp-05-review",
+"noneLabel": "스킬이 없다면",
+"none": "설치할 수 없으면 이 부서 스킬을 먼저 직접 만드세요 →",
+"noneId": "dp-05-make"
+}
 },
 {
 "id": "dp-05-review",
@@ -1782,7 +1932,7 @@ window.CUSTOM_DATA = [
 "k": "요청",
 "v": [
 [
-"이번 ",
+"/koreport-skill로 이번 ",
 {
 "f": "결과 · 예: 12월",
 "d": "이번 달"
@@ -1856,7 +2006,14 @@ window.CUSTOM_DATA = [
 }
 ],
 "append": "common",
-"tip": "지난 결과 파일이 없으면 이번 결과만으로 지표 정의와 다음 조치까지만 만듭니다."
+"tip": "지난 결과 파일이 없으면 이번 결과만으로 지표 정의와 다음 조치까지만 만듭니다.",
+"skill": {
+"use": "koreport-skill",
+"why": "성과 리뷰 장표",
+"next": "리뷰 문안을 결재 전에 다듬을 때는 /koreport-revise",
+"noneLabel": "스킬이 없다면",
+"none": "요청 줄에서 ‘/koreport-skill로’만 지우고 쓰세요."
+}
 },
 {
 "id": "dp-05-make",
@@ -1995,7 +2152,13 @@ window.CUSTOM_DATA = [
 }
 ],
 "append": "common",
-"tip": "이미 저장소의 스킬을 설치했다면 이 프롬프트는 필요 없습니다. 스킬을 설치할 수 없거나, 우리 회사 방식에 맞춘 스킬을 새로 만들 때 씁니다."
+"tip": "이미 저장소의 스킬을 설치했다면 이 프롬프트는 필요 없습니다. 스킬을 설치할 수 없거나, 우리 회사 방식에 맞춘 스킬을 새로 만들 때 씁니다.",
+"skill": {
+"use": "없음",
+"why": "이 프롬프트로 스킬을 새로 만듭니다",
+"next": "만든 스킬은 새 채팅에서 바로 요청 프롬프트로 확인 →",
+"nextId": "dp-05-run"
+}
 }
 ]
 },
@@ -2031,6 +2194,7 @@ window.CUSTOM_DATA = [
 "k": "요청",
 "v": [
 [
+"/depart-sales-weekly로 ",
 {
 "f": "주차 · 예: W47",
 "d": "W47"
@@ -2054,7 +2218,16 @@ window.CUSTOM_DATA = [
 "tip": "스킬 이름을 부르지 않아도 작동합니다. 이렇게 말해도 됩니다: “주간 출하 분석해 줘” · “증산할 품번 뽑아 줘” · “이번 주 납품 실적 보고해 줘”",
 "notes": [
 "결과 끝에는 항상 '확인 필요' 목록이 붙습니다. 자료에 없는 숫자·이름·날짜는 만들지 않으니, 목록을 보고 빠진 자료를 채워 다시 요청하세요."
-]
+],
+"skill": {
+"use": "depart-sales-weekly",
+"why": "영업 부서 업무 스킬",
+"next": "결과를 지난 결과와 비교해 보고할 때는 성과 리뷰 →",
+"nextId": "dp-06-review",
+"noneLabel": "스킬이 없다면",
+"none": "설치할 수 없으면 이 부서 스킬을 먼저 직접 만드세요 →",
+"noneId": "dp-06-make"
+}
 },
 {
 "id": "dp-06-param",
@@ -2081,6 +2254,7 @@ window.CUSTOM_DATA = [
 "k": "요청",
 "v": [
 [
+"/depart-sales-weekly로 ",
 {
 "f": "주차 · 예: W47",
 "d": "W47"
@@ -2159,7 +2333,16 @@ window.CUSTOM_DATA = [
 ]
 }
 ],
-"tip": "매개변수 기본값은 depart-sales-weekly 스킬의 SKILL.md 맨 앞 표와 같습니다."
+"tip": "매개변수 기본값은 depart-sales-weekly 스킬의 SKILL.md 맨 앞 표와 같습니다.",
+"skill": {
+"use": "depart-sales-weekly",
+"why": "영업 부서 업무 스킬",
+"next": "결과를 지난 결과와 비교해 보고할 때는 성과 리뷰 →",
+"nextId": "dp-06-review",
+"noneLabel": "스킬이 없다면",
+"none": "설치할 수 없으면 이 부서 스킬을 먼저 직접 만드세요 →",
+"noneId": "dp-06-make"
+}
 },
 {
 "id": "dp-06-review",
@@ -2186,7 +2369,7 @@ window.CUSTOM_DATA = [
 "k": "요청",
 "v": [
 [
-"이번 ",
+"/koreport-skill로 이번 ",
 {
 "f": "결과 · 예: 12월",
 "d": "이번 달"
@@ -2260,7 +2443,14 @@ window.CUSTOM_DATA = [
 }
 ],
 "append": "common",
-"tip": "지난 결과 파일이 없으면 이번 결과만으로 지표 정의와 다음 조치까지만 만듭니다."
+"tip": "지난 결과 파일이 없으면 이번 결과만으로 지표 정의와 다음 조치까지만 만듭니다.",
+"skill": {
+"use": "koreport-skill",
+"why": "성과 리뷰 장표",
+"next": "리뷰 문안을 결재 전에 다듬을 때는 /koreport-revise",
+"noneLabel": "스킬이 없다면",
+"none": "요청 줄에서 ‘/koreport-skill로’만 지우고 쓰세요."
+}
 },
 {
 "id": "dp-06-make",
@@ -2470,7 +2660,13 @@ window.CUSTOM_DATA = [
 }
 ],
 "append": "common",
-"tip": "이미 저장소의 스킬을 설치했다면 이 프롬프트는 필요 없습니다. 스킬을 설치할 수 없거나, 우리 회사 방식에 맞춘 스킬을 새로 만들 때 씁니다."
+"tip": "이미 저장소의 스킬을 설치했다면 이 프롬프트는 필요 없습니다. 스킬을 설치할 수 없거나, 우리 회사 방식에 맞춘 스킬을 새로 만들 때 씁니다.",
+"skill": {
+"use": "없음",
+"why": "이 프롬프트로 스킬을 새로 만듭니다",
+"next": "만든 스킬은 새 채팅에서 바로 요청 프롬프트로 확인 →",
+"nextId": "dp-06-run"
+}
 }
 ]
 },
@@ -2506,6 +2702,7 @@ window.CUSTOM_DATA = [
 "k": "요청",
 "v": [
 [
+"/depart-sourcing-quote로 ",
 {
 "f": "품목 · 예: 배터리 마운팅 브래킷",
 "d": "배터리 마운팅 브래킷"
@@ -2534,7 +2731,16 @@ window.CUSTOM_DATA = [
 "tip": "스킬 이름을 부르지 않아도 작동합니다. 이렇게 말해도 됩니다: “견적 비교해 줘” · “업체 선정 도와 줘” · “도착단가로 견적 맞춰 줘”",
 "notes": [
 "결과 끝에는 항상 '확인 필요' 목록이 붙습니다. 자료에 없는 숫자·이름·날짜는 만들지 않으니, 목록을 보고 빠진 자료를 채워 다시 요청하세요."
-]
+],
+"skill": {
+"use": "depart-sourcing-quote",
+"why": "소싱 부서 업무 스킬",
+"next": "결과를 지난 결과와 비교해 보고할 때는 성과 리뷰 →",
+"nextId": "dp-07-review",
+"noneLabel": "스킬이 없다면",
+"none": "설치할 수 없으면 이 부서 스킬을 먼저 직접 만드세요 →",
+"noneId": "dp-07-make"
+}
 },
 {
 "id": "dp-07-param",
@@ -2561,6 +2767,7 @@ window.CUSTOM_DATA = [
 "k": "요청",
 "v": [
 [
+"/depart-sourcing-quote로 ",
 {
 "f": "품목 · 예: 배터리 마운팅 브래킷",
 "d": "배터리 마운팅 브래킷"
@@ -2623,7 +2830,16 @@ window.CUSTOM_DATA = [
 ]
 }
 ],
-"tip": "매개변수 기본값은 depart-sourcing-quote 스킬의 SKILL.md 맨 앞 표와 같습니다."
+"tip": "매개변수 기본값은 depart-sourcing-quote 스킬의 SKILL.md 맨 앞 표와 같습니다.",
+"skill": {
+"use": "depart-sourcing-quote",
+"why": "소싱 부서 업무 스킬",
+"next": "결과를 지난 결과와 비교해 보고할 때는 성과 리뷰 →",
+"nextId": "dp-07-review",
+"noneLabel": "스킬이 없다면",
+"none": "설치할 수 없으면 이 부서 스킬을 먼저 직접 만드세요 →",
+"noneId": "dp-07-make"
+}
 },
 {
 "id": "dp-07-review",
@@ -2650,7 +2866,7 @@ window.CUSTOM_DATA = [
 "k": "요청",
 "v": [
 [
-"이번 ",
+"/koreport-skill로 이번 ",
 {
 "f": "결과 · 예: 12월",
 "d": "이번 달"
@@ -2724,7 +2940,14 @@ window.CUSTOM_DATA = [
 }
 ],
 "append": "common",
-"tip": "지난 결과 파일이 없으면 이번 결과만으로 지표 정의와 다음 조치까지만 만듭니다."
+"tip": "지난 결과 파일이 없으면 이번 결과만으로 지표 정의와 다음 조치까지만 만듭니다.",
+"skill": {
+"use": "koreport-skill",
+"why": "성과 리뷰 장표",
+"next": "리뷰 문안을 결재 전에 다듬을 때는 /koreport-revise",
+"noneLabel": "스킬이 없다면",
+"none": "요청 줄에서 ‘/koreport-skill로’만 지우고 쓰세요."
+}
 },
 {
 "id": "dp-07-make",
@@ -2887,7 +3110,13 @@ window.CUSTOM_DATA = [
 }
 ],
 "append": "common",
-"tip": "이미 저장소의 스킬을 설치했다면 이 프롬프트는 필요 없습니다. 스킬을 설치할 수 없거나, 우리 회사 방식에 맞춘 스킬을 새로 만들 때 씁니다."
+"tip": "이미 저장소의 스킬을 설치했다면 이 프롬프트는 필요 없습니다. 스킬을 설치할 수 없거나, 우리 회사 방식에 맞춘 스킬을 새로 만들 때 씁니다.",
+"skill": {
+"use": "없음",
+"why": "이 프롬프트로 스킬을 새로 만듭니다",
+"next": "만든 스킬은 새 채팅에서 바로 요청 프롬프트로 확인 →",
+"nextId": "dp-07-run"
+}
 }
 ]
 },
@@ -2923,6 +3152,7 @@ window.CUSTOM_DATA = [
 "k": "요청",
 "v": [
 [
+"/depart-quality-audit로 ",
 {
 "f": "기간 · 예: 11월",
 "d": "11월"
@@ -2946,7 +3176,16 @@ window.CUSTOM_DATA = [
 "tip": "스킬 이름을 부르지 않아도 작동합니다. 이렇게 말해도 됩니다: “공정감사 협력사별로 정리해 줘” · “개선요청서 만들어 줘” · “심사 결과 회신문 써 줘”",
 "notes": [
 "결과 끝에는 항상 '확인 필요' 목록이 붙습니다. 자료에 없는 숫자·이름·날짜는 만들지 않으니, 목록을 보고 빠진 자료를 채워 다시 요청하세요."
-]
+],
+"skill": {
+"use": "depart-quality-audit",
+"why": "품질 부서 업무 스킬",
+"next": "결과를 지난 결과와 비교해 보고할 때는 성과 리뷰 →",
+"nextId": "dp-08-review",
+"noneLabel": "스킬이 없다면",
+"none": "설치할 수 없으면 이 부서 스킬을 먼저 직접 만드세요 →",
+"noneId": "dp-08-make"
+}
 },
 {
 "id": "dp-08-param",
@@ -2973,6 +3212,7 @@ window.CUSTOM_DATA = [
 "k": "요청",
 "v": [
 [
+"/depart-quality-audit로 ",
 {
 "f": "기간 · 예: 11월",
 "d": "11월"
@@ -3030,7 +3270,16 @@ window.CUSTOM_DATA = [
 ]
 }
 ],
-"tip": "매개변수 기본값은 depart-quality-audit 스킬의 SKILL.md 맨 앞 표와 같습니다."
+"tip": "매개변수 기본값은 depart-quality-audit 스킬의 SKILL.md 맨 앞 표와 같습니다.",
+"skill": {
+"use": "depart-quality-audit",
+"why": "품질 부서 업무 스킬",
+"next": "결과를 지난 결과와 비교해 보고할 때는 성과 리뷰 →",
+"nextId": "dp-08-review",
+"noneLabel": "스킬이 없다면",
+"none": "설치할 수 없으면 이 부서 스킬을 먼저 직접 만드세요 →",
+"noneId": "dp-08-make"
+}
 },
 {
 "id": "dp-08-review",
@@ -3057,7 +3306,7 @@ window.CUSTOM_DATA = [
 "k": "요청",
 "v": [
 [
-"이번 ",
+"/koreport-skill로 이번 ",
 {
 "f": "결과 · 예: 12월",
 "d": "이번 달"
@@ -3131,7 +3380,14 @@ window.CUSTOM_DATA = [
 }
 ],
 "append": "common",
-"tip": "지난 결과 파일이 없으면 이번 결과만으로 지표 정의와 다음 조치까지만 만듭니다."
+"tip": "지난 결과 파일이 없으면 이번 결과만으로 지표 정의와 다음 조치까지만 만듭니다.",
+"skill": {
+"use": "koreport-skill",
+"why": "성과 리뷰 장표",
+"next": "리뷰 문안을 결재 전에 다듬을 때는 /koreport-revise",
+"noneLabel": "스킬이 없다면",
+"none": "요청 줄에서 ‘/koreport-skill로’만 지우고 쓰세요."
+}
 },
 {
 "id": "dp-08-make",
@@ -3270,7 +3526,13 @@ window.CUSTOM_DATA = [
 }
 ],
 "append": "common",
-"tip": "이미 저장소의 스킬을 설치했다면 이 프롬프트는 필요 없습니다. 스킬을 설치할 수 없거나, 우리 회사 방식에 맞춘 스킬을 새로 만들 때 씁니다."
+"tip": "이미 저장소의 스킬을 설치했다면 이 프롬프트는 필요 없습니다. 스킬을 설치할 수 없거나, 우리 회사 방식에 맞춘 스킬을 새로 만들 때 씁니다.",
+"skill": {
+"use": "없음",
+"why": "이 프롬프트로 스킬을 새로 만듭니다",
+"next": "만든 스킬은 새 채팅에서 바로 요청 프롬프트로 확인 →",
+"nextId": "dp-08-run"
+}
 }
 ]
 },
@@ -3306,7 +3568,7 @@ window.CUSTOM_DATA = [
 "k": "요청",
 "v": [
 [
-"이번 ",
+"/depart-hr-interview로 이번 ",
 {
 "f": "채용 포지션 · 예: 생산기술 경력직",
 "d": "생산기술 경력직"
@@ -3330,7 +3592,16 @@ window.CUSTOM_DATA = [
 "tip": "스킬 이름을 부르지 않아도 작동합니다. 이렇게 말해도 됩니다: “면접 평가 정리해 줘” · “2차 면접 누구 올릴지 추천해 줘” · “면접 메모 취합해 줘”",
 "notes": [
 "결과 끝에는 항상 '확인 필요' 목록이 붙습니다. 자료에 없는 숫자·이름·날짜는 만들지 않으니, 목록을 보고 빠진 자료를 채워 다시 요청하세요."
-]
+],
+"skill": {
+"use": "depart-hr-interview",
+"why": "인사 부서 업무 스킬",
+"next": "결과를 지난 결과와 비교해 보고할 때는 성과 리뷰 →",
+"nextId": "dp-09-review",
+"noneLabel": "스킬이 없다면",
+"none": "설치할 수 없으면 이 부서 스킬을 먼저 직접 만드세요 →",
+"noneId": "dp-09-make"
+}
 },
 {
 "id": "dp-09-param",
@@ -3357,7 +3628,7 @@ window.CUSTOM_DATA = [
 "k": "요청",
 "v": [
 [
-"이번 ",
+"/depart-hr-interview로 이번 ",
 {
 "f": "채용 포지션 · 예: 생산기술 경력직",
 "d": "생산기술 경력직"
@@ -3408,7 +3679,16 @@ window.CUSTOM_DATA = [
 ]
 }
 ],
-"tip": "매개변수 기본값은 depart-hr-interview 스킬의 SKILL.md 맨 앞 표와 같습니다."
+"tip": "매개변수 기본값은 depart-hr-interview 스킬의 SKILL.md 맨 앞 표와 같습니다.",
+"skill": {
+"use": "depart-hr-interview",
+"why": "인사 부서 업무 스킬",
+"next": "결과를 지난 결과와 비교해 보고할 때는 성과 리뷰 →",
+"nextId": "dp-09-review",
+"noneLabel": "스킬이 없다면",
+"none": "설치할 수 없으면 이 부서 스킬을 먼저 직접 만드세요 →",
+"noneId": "dp-09-make"
+}
 },
 {
 "id": "dp-09-review",
@@ -3435,7 +3715,7 @@ window.CUSTOM_DATA = [
 "k": "요청",
 "v": [
 [
-"이번 ",
+"/koreport-skill로 이번 ",
 {
 "f": "결과 · 예: 12월",
 "d": "이번 달"
@@ -3509,7 +3789,14 @@ window.CUSTOM_DATA = [
 }
 ],
 "append": "common",
-"tip": "지난 결과 파일이 없으면 이번 결과만으로 지표 정의와 다음 조치까지만 만듭니다."
+"tip": "지난 결과 파일이 없으면 이번 결과만으로 지표 정의와 다음 조치까지만 만듭니다.",
+"skill": {
+"use": "koreport-skill",
+"why": "성과 리뷰 장표",
+"next": "리뷰 문안을 결재 전에 다듬을 때는 /koreport-revise",
+"noneLabel": "스킬이 없다면",
+"none": "요청 줄에서 ‘/koreport-skill로’만 지우고 쓰세요."
+}
 },
 {
 "id": "dp-09-make",
@@ -3655,7 +3942,13 @@ window.CUSTOM_DATA = [
 }
 ],
 "append": "common",
-"tip": "이미 저장소의 스킬을 설치했다면 이 프롬프트는 필요 없습니다. 스킬을 설치할 수 없거나, 우리 회사 방식에 맞춘 스킬을 새로 만들 때 씁니다."
+"tip": "이미 저장소의 스킬을 설치했다면 이 프롬프트는 필요 없습니다. 스킬을 설치할 수 없거나, 우리 회사 방식에 맞춘 스킬을 새로 만들 때 씁니다.",
+"skill": {
+"use": "없음",
+"why": "이 프롬프트로 스킬을 새로 만듭니다",
+"next": "만든 스킬은 새 채팅에서 바로 요청 프롬프트로 확인 →",
+"nextId": "dp-09-run"
+}
 }
 ]
 },
@@ -3691,6 +3984,7 @@ window.CUSTOM_DATA = [
 "k": "요청",
 "v": [
 [
+"/depart-finance-card로 ",
 {
 "f": "기간 · 예: 11월",
 "d": "11월"
@@ -3714,7 +4008,16 @@ window.CUSTOM_DATA = [
 "tip": "스킬 이름을 부르지 않아도 작동합니다. 이렇게 말해도 됩니다: “법인카드 점검해 줘” · “경비 규정 위반 찾아 줘” · “이번 달 카드 소명 대상 뽑아 줘”",
 "notes": [
 "결과 끝에는 항상 '확인 필요' 목록이 붙습니다. 자료에 없는 숫자·이름·날짜는 만들지 않으니, 목록을 보고 빠진 자료를 채워 다시 요청하세요."
-]
+],
+"skill": {
+"use": "depart-finance-card",
+"why": "재무 부서 업무 스킬",
+"next": "결과를 지난 결과와 비교해 보고할 때는 성과 리뷰 →",
+"nextId": "dp-10-review",
+"noneLabel": "스킬이 없다면",
+"none": "설치할 수 없으면 이 부서 스킬을 먼저 직접 만드세요 →",
+"noneId": "dp-10-make"
+}
 },
 {
 "id": "dp-10-param",
@@ -3741,6 +4044,7 @@ window.CUSTOM_DATA = [
 "k": "요청",
 "v": [
 [
+"/depart-finance-card로 ",
 {
 "f": "기간 · 예: 11월",
 "d": "11월"
@@ -3819,7 +4123,16 @@ window.CUSTOM_DATA = [
 ]
 }
 ],
-"tip": "매개변수 기본값은 depart-finance-card 스킬의 SKILL.md 맨 앞 표와 같습니다."
+"tip": "매개변수 기본값은 depart-finance-card 스킬의 SKILL.md 맨 앞 표와 같습니다.",
+"skill": {
+"use": "depart-finance-card",
+"why": "재무 부서 업무 스킬",
+"next": "결과를 지난 결과와 비교해 보고할 때는 성과 리뷰 →",
+"nextId": "dp-10-review",
+"noneLabel": "스킬이 없다면",
+"none": "설치할 수 없으면 이 부서 스킬을 먼저 직접 만드세요 →",
+"noneId": "dp-10-make"
+}
 },
 {
 "id": "dp-10-review",
@@ -3846,7 +4159,7 @@ window.CUSTOM_DATA = [
 "k": "요청",
 "v": [
 [
-"이번 ",
+"/koreport-skill로 이번 ",
 {
 "f": "결과 · 예: 12월",
 "d": "이번 달"
@@ -3920,7 +4233,14 @@ window.CUSTOM_DATA = [
 }
 ],
 "append": "common",
-"tip": "지난 결과 파일이 없으면 이번 결과만으로 지표 정의와 다음 조치까지만 만듭니다."
+"tip": "지난 결과 파일이 없으면 이번 결과만으로 지표 정의와 다음 조치까지만 만듭니다.",
+"skill": {
+"use": "koreport-skill",
+"why": "성과 리뷰 장표",
+"next": "리뷰 문안을 결재 전에 다듬을 때는 /koreport-revise",
+"noneLabel": "스킬이 없다면",
+"none": "요청 줄에서 ‘/koreport-skill로’만 지우고 쓰세요."
+}
 },
 {
 "id": "dp-10-make",
@@ -4072,7 +4392,13 @@ window.CUSTOM_DATA = [
 }
 ],
 "append": "common",
-"tip": "이미 저장소의 스킬을 설치했다면 이 프롬프트는 필요 없습니다. 스킬을 설치할 수 없거나, 우리 회사 방식에 맞춘 스킬을 새로 만들 때 씁니다."
+"tip": "이미 저장소의 스킬을 설치했다면 이 프롬프트는 필요 없습니다. 스킬을 설치할 수 없거나, 우리 회사 방식에 맞춘 스킬을 새로 만들 때 씁니다.",
+"skill": {
+"use": "없음",
+"why": "이 프롬프트로 스킬을 새로 만듭니다",
+"next": "만든 스킬은 새 채팅에서 바로 요청 프롬프트로 확인 →",
+"nextId": "dp-10-run"
+}
 }
 ]
 },
@@ -4108,6 +4434,7 @@ window.CUSTOM_DATA = [
 "k": "요청",
 "v": [
 [
+"/depart-safety-risk로 ",
 {
 "f": "범위 · 예: 이번 분기",
 "d": "이번 분기"
@@ -4131,7 +4458,16 @@ window.CUSTOM_DATA = [
 "tip": "스킬 이름을 부르지 않아도 작동합니다. 이렇게 말해도 됩니다: “위험성평가 정리해 줘” · “안전점검 미조치 뽑아 줘” · “개선조치 대장 만들어 줘”",
 "notes": [
 "결과 끝에는 항상 '확인 필요' 목록이 붙습니다. 자료에 없는 숫자·이름·날짜는 만들지 않으니, 목록을 보고 빠진 자료를 채워 다시 요청하세요."
-]
+],
+"skill": {
+"use": "depart-safety-risk",
+"why": "안전 부서 업무 스킬",
+"next": "결과를 지난 결과와 비교해 보고할 때는 성과 리뷰 →",
+"nextId": "dp-11-review",
+"noneLabel": "스킬이 없다면",
+"none": "설치할 수 없으면 이 부서 스킬을 먼저 직접 만드세요 →",
+"noneId": "dp-11-make"
+}
 },
 {
 "id": "dp-11-param",
@@ -4158,6 +4494,7 @@ window.CUSTOM_DATA = [
 "k": "요청",
 "v": [
 [
+"/depart-safety-risk로 ",
 {
 "f": "범위 · 예: 이번 분기",
 "d": "이번 분기"
@@ -4215,7 +4552,16 @@ window.CUSTOM_DATA = [
 ]
 }
 ],
-"tip": "매개변수 기본값은 depart-safety-risk 스킬의 SKILL.md 맨 앞 표와 같습니다."
+"tip": "매개변수 기본값은 depart-safety-risk 스킬의 SKILL.md 맨 앞 표와 같습니다.",
+"skill": {
+"use": "depart-safety-risk",
+"why": "안전 부서 업무 스킬",
+"next": "결과를 지난 결과와 비교해 보고할 때는 성과 리뷰 →",
+"nextId": "dp-11-review",
+"noneLabel": "스킬이 없다면",
+"none": "설치할 수 없으면 이 부서 스킬을 먼저 직접 만드세요 →",
+"noneId": "dp-11-make"
+}
 },
 {
 "id": "dp-11-review",
@@ -4242,7 +4588,7 @@ window.CUSTOM_DATA = [
 "k": "요청",
 "v": [
 [
-"이번 ",
+"/koreport-skill로 이번 ",
 {
 "f": "결과 · 예: 12월",
 "d": "이번 달"
@@ -4316,7 +4662,14 @@ window.CUSTOM_DATA = [
 }
 ],
 "append": "common",
-"tip": "지난 결과 파일이 없으면 이번 결과만으로 지표 정의와 다음 조치까지만 만듭니다."
+"tip": "지난 결과 파일이 없으면 이번 결과만으로 지표 정의와 다음 조치까지만 만듭니다.",
+"skill": {
+"use": "koreport-skill",
+"why": "성과 리뷰 장표",
+"next": "리뷰 문안을 결재 전에 다듬을 때는 /koreport-revise",
+"noneLabel": "스킬이 없다면",
+"none": "요청 줄에서 ‘/koreport-skill로’만 지우고 쓰세요."
+}
 },
 {
 "id": "dp-11-make",
@@ -4464,7 +4817,13 @@ window.CUSTOM_DATA = [
 }
 ],
 "append": "common",
-"tip": "이미 저장소의 스킬을 설치했다면 이 프롬프트는 필요 없습니다. 스킬을 설치할 수 없거나, 우리 회사 방식에 맞춘 스킬을 새로 만들 때 씁니다."
+"tip": "이미 저장소의 스킬을 설치했다면 이 프롬프트는 필요 없습니다. 스킬을 설치할 수 없거나, 우리 회사 방식에 맞춘 스킬을 새로 만들 때 씁니다.",
+"skill": {
+"use": "없음",
+"why": "이 프롬프트로 스킬을 새로 만듭니다",
+"next": "만든 스킬은 새 채팅에서 바로 요청 프롬프트로 확인 →",
+"nextId": "dp-11-run"
+}
 }
 ]
 },
@@ -4500,6 +4859,7 @@ window.CUSTOM_DATA = [
 "k": "요청",
 "v": [
 [
+"/depart-env-discharge로 ",
 {
 "f": "기간 · 예: 11월",
 "d": "11월"
@@ -4523,7 +4883,16 @@ window.CUSTOM_DATA = [
 "tip": "스킬 이름을 부르지 않아도 작동합니다. 이렇게 말해도 됩니다: “방류수 측정 결과 정리해 줘” · “배출기준 초과 확인해 줘” · “이번 달 환경 실적 뽑아 줘”",
 "notes": [
 "결과 끝에는 항상 '확인 필요' 목록이 붙습니다. 자료에 없는 숫자·이름·날짜는 만들지 않으니, 목록을 보고 빠진 자료를 채워 다시 요청하세요."
-]
+],
+"skill": {
+"use": "depart-env-discharge",
+"why": "환경 부서 업무 스킬",
+"next": "결과를 지난 결과와 비교해 보고할 때는 성과 리뷰 →",
+"nextId": "dp-12-review",
+"noneLabel": "스킬이 없다면",
+"none": "설치할 수 없으면 이 부서 스킬을 먼저 직접 만드세요 →",
+"noneId": "dp-12-make"
+}
 },
 {
 "id": "dp-12-param",
@@ -4550,6 +4919,7 @@ window.CUSTOM_DATA = [
 "k": "요청",
 "v": [
 [
+"/depart-env-discharge로 ",
 {
 "f": "기간 · 예: 11월",
 "d": "11월"
@@ -4607,7 +4977,16 @@ window.CUSTOM_DATA = [
 ]
 }
 ],
-"tip": "매개변수 기본값은 depart-env-discharge 스킬의 SKILL.md 맨 앞 표와 같습니다."
+"tip": "매개변수 기본값은 depart-env-discharge 스킬의 SKILL.md 맨 앞 표와 같습니다.",
+"skill": {
+"use": "depart-env-discharge",
+"why": "환경 부서 업무 스킬",
+"next": "결과를 지난 결과와 비교해 보고할 때는 성과 리뷰 →",
+"nextId": "dp-12-review",
+"noneLabel": "스킬이 없다면",
+"none": "설치할 수 없으면 이 부서 스킬을 먼저 직접 만드세요 →",
+"noneId": "dp-12-make"
+}
 },
 {
 "id": "dp-12-review",
@@ -4634,7 +5013,7 @@ window.CUSTOM_DATA = [
 "k": "요청",
 "v": [
 [
-"이번 ",
+"/koreport-skill로 이번 ",
 {
 "f": "결과 · 예: 12월",
 "d": "이번 달"
@@ -4708,7 +5087,14 @@ window.CUSTOM_DATA = [
 }
 ],
 "append": "common",
-"tip": "지난 결과 파일이 없으면 이번 결과만으로 지표 정의와 다음 조치까지만 만듭니다."
+"tip": "지난 결과 파일이 없으면 이번 결과만으로 지표 정의와 다음 조치까지만 만듭니다.",
+"skill": {
+"use": "koreport-skill",
+"why": "성과 리뷰 장표",
+"next": "리뷰 문안을 결재 전에 다듬을 때는 /koreport-revise",
+"noneLabel": "스킬이 없다면",
+"none": "요청 줄에서 ‘/koreport-skill로’만 지우고 쓰세요."
+}
 },
 {
 "id": "dp-12-make",
@@ -4856,7 +5242,13 @@ window.CUSTOM_DATA = [
 }
 ],
 "append": "common",
-"tip": "이미 저장소의 스킬을 설치했다면 이 프롬프트는 필요 없습니다. 스킬을 설치할 수 없거나, 우리 회사 방식에 맞춘 스킬을 새로 만들 때 씁니다."
+"tip": "이미 저장소의 스킬을 설치했다면 이 프롬프트는 필요 없습니다. 스킬을 설치할 수 없거나, 우리 회사 방식에 맞춘 스킬을 새로 만들 때 씁니다.",
+"skill": {
+"use": "없음",
+"why": "이 프롬프트로 스킬을 새로 만듭니다",
+"next": "만든 스킬은 새 채팅에서 바로 요청 프롬프트로 확인 →",
+"nextId": "dp-12-run"
+}
 }
 ]
 },
@@ -4892,6 +5284,7 @@ window.CUSTOM_DATA = [
 "k": "요청",
 "v": [
 [
+"/depart-production-daily로 ",
 {
 "f": "일자 · 예: 어제",
 "d": "어제"
@@ -4915,7 +5308,16 @@ window.CUSTOM_DATA = [
 "tip": "스킬 이름을 부르지 않아도 작동합니다. 이렇게 말해도 됩니다: “생산일보 정리해 줘” · “운전일지에서 이상 조건 찾아 줘” · “교대 인계서 만들어 줘”",
 "notes": [
 "결과 끝에는 항상 '확인 필요' 목록이 붙습니다. 자료에 없는 숫자·이름·날짜는 만들지 않으니, 목록을 보고 빠진 자료를 채워 다시 요청하세요."
-]
+],
+"skill": {
+"use": "depart-production-daily",
+"why": "생산 부서 업무 스킬",
+"next": "결과를 지난 결과와 비교해 보고할 때는 성과 리뷰 →",
+"nextId": "dp-13-review",
+"noneLabel": "스킬이 없다면",
+"none": "설치할 수 없으면 이 부서 스킬을 먼저 직접 만드세요 →",
+"noneId": "dp-13-make"
+}
 },
 {
 "id": "dp-13-param",
@@ -4942,6 +5344,7 @@ window.CUSTOM_DATA = [
 "k": "요청",
 "v": [
 [
+"/depart-production-daily로 ",
 {
 "f": "일자 · 예: 어제",
 "d": "어제"
@@ -5006,7 +5409,16 @@ window.CUSTOM_DATA = [
 ]
 }
 ],
-"tip": "매개변수 기본값은 depart-production-daily 스킬의 SKILL.md 맨 앞 표와 같습니다."
+"tip": "매개변수 기본값은 depart-production-daily 스킬의 SKILL.md 맨 앞 표와 같습니다.",
+"skill": {
+"use": "depart-production-daily",
+"why": "생산 부서 업무 스킬",
+"next": "결과를 지난 결과와 비교해 보고할 때는 성과 리뷰 →",
+"nextId": "dp-13-review",
+"noneLabel": "스킬이 없다면",
+"none": "설치할 수 없으면 이 부서 스킬을 먼저 직접 만드세요 →",
+"noneId": "dp-13-make"
+}
 },
 {
 "id": "dp-13-review",
@@ -5033,7 +5445,7 @@ window.CUSTOM_DATA = [
 "k": "요청",
 "v": [
 [
-"이번 ",
+"/koreport-skill로 이번 ",
 {
 "f": "결과 · 예: 12월",
 "d": "이번 달"
@@ -5107,7 +5519,14 @@ window.CUSTOM_DATA = [
 }
 ],
 "append": "common",
-"tip": "지난 결과 파일이 없으면 이번 결과만으로 지표 정의와 다음 조치까지만 만듭니다."
+"tip": "지난 결과 파일이 없으면 이번 결과만으로 지표 정의와 다음 조치까지만 만듭니다.",
+"skill": {
+"use": "koreport-skill",
+"why": "성과 리뷰 장표",
+"next": "리뷰 문안을 결재 전에 다듬을 때는 /koreport-revise",
+"noneLabel": "스킬이 없다면",
+"none": "요청 줄에서 ‘/koreport-skill로’만 지우고 쓰세요."
+}
 },
 {
 "id": "dp-13-make",
@@ -5283,7 +5702,13 @@ window.CUSTOM_DATA = [
 }
 ],
 "append": "common",
-"tip": "이미 저장소의 스킬을 설치했다면 이 프롬프트는 필요 없습니다. 스킬을 설치할 수 없거나, 우리 회사 방식에 맞춘 스킬을 새로 만들 때 씁니다."
+"tip": "이미 저장소의 스킬을 설치했다면 이 프롬프트는 필요 없습니다. 스킬을 설치할 수 없거나, 우리 회사 방식에 맞춘 스킬을 새로 만들 때 씁니다.",
+"skill": {
+"use": "없음",
+"why": "이 프롬프트로 스킬을 새로 만듭니다",
+"next": "만든 스킬은 새 채팅에서 바로 요청 프롬프트로 확인 →",
+"nextId": "dp-13-run"
+}
 }
 ]
 },
@@ -5319,6 +5744,7 @@ window.CUSTOM_DATA = [
 "k": "요청",
 "v": [
 [
+"/depart-lab-analysis로 ",
 {
 "f": "범위 · 예: 이번 주 IQC",
 "d": "이번 주 IQC"
@@ -5342,7 +5768,16 @@ window.CUSTOM_DATA = [
 "tip": "스킬 이름을 부르지 않아도 작동합니다. 이렇게 말해도 됩니다: “분석 결과 판정해 줘” · “IQC 결과 정리해 줘” · “관리도 이상 찾아 줘”",
 "notes": [
 "결과 끝에는 항상 '확인 필요' 목록이 붙습니다. 자료에 없는 숫자·이름·날짜는 만들지 않으니, 목록을 보고 빠진 자료를 채워 다시 요청하세요."
-]
+],
+"skill": {
+"use": "depart-lab-analysis",
+"why": "품질(분석) 부서 업무 스킬",
+"next": "결과를 지난 결과와 비교해 보고할 때는 성과 리뷰 →",
+"nextId": "dp-14-review",
+"noneLabel": "스킬이 없다면",
+"none": "설치할 수 없으면 이 부서 스킬을 먼저 직접 만드세요 →",
+"noneId": "dp-14-make"
+}
 },
 {
 "id": "dp-14-param",
@@ -5369,6 +5804,7 @@ window.CUSTOM_DATA = [
 "k": "요청",
 "v": [
 [
+"/depart-lab-analysis로 ",
 {
 "f": "범위 · 예: 이번 주 IQC",
 "d": "이번 주 IQC"
@@ -5426,7 +5862,16 @@ window.CUSTOM_DATA = [
 ]
 }
 ],
-"tip": "매개변수 기본값은 depart-lab-analysis 스킬의 SKILL.md 맨 앞 표와 같습니다."
+"tip": "매개변수 기본값은 depart-lab-analysis 스킬의 SKILL.md 맨 앞 표와 같습니다.",
+"skill": {
+"use": "depart-lab-analysis",
+"why": "품질(분석) 부서 업무 스킬",
+"next": "결과를 지난 결과와 비교해 보고할 때는 성과 리뷰 →",
+"nextId": "dp-14-review",
+"noneLabel": "스킬이 없다면",
+"none": "설치할 수 없으면 이 부서 스킬을 먼저 직접 만드세요 →",
+"noneId": "dp-14-make"
+}
 },
 {
 "id": "dp-14-review",
@@ -5453,7 +5898,7 @@ window.CUSTOM_DATA = [
 "k": "요청",
 "v": [
 [
-"이번 ",
+"/koreport-skill로 이번 ",
 {
 "f": "결과 · 예: 12월",
 "d": "이번 달"
@@ -5527,7 +5972,14 @@ window.CUSTOM_DATA = [
 }
 ],
 "append": "common",
-"tip": "지난 결과 파일이 없으면 이번 결과만으로 지표 정의와 다음 조치까지만 만듭니다."
+"tip": "지난 결과 파일이 없으면 이번 결과만으로 지표 정의와 다음 조치까지만 만듭니다.",
+"skill": {
+"use": "koreport-skill",
+"why": "성과 리뷰 장표",
+"next": "리뷰 문안을 결재 전에 다듬을 때는 /koreport-revise",
+"noneLabel": "스킬이 없다면",
+"none": "요청 줄에서 ‘/koreport-skill로’만 지우고 쓰세요."
+}
 },
 {
 "id": "dp-14-make",
@@ -5692,7 +6144,13 @@ window.CUSTOM_DATA = [
 }
 ],
 "append": "common",
-"tip": "이미 저장소의 스킬을 설치했다면 이 프롬프트는 필요 없습니다. 스킬을 설치할 수 없거나, 우리 회사 방식에 맞춘 스킬을 새로 만들 때 씁니다."
+"tip": "이미 저장소의 스킬을 설치했다면 이 프롬프트는 필요 없습니다. 스킬을 설치할 수 없거나, 우리 회사 방식에 맞춘 스킬을 새로 만들 때 씁니다.",
+"skill": {
+"use": "없음",
+"why": "이 프롬프트로 스킬을 새로 만듭니다",
+"next": "만든 스킬은 새 채팅에서 바로 요청 프롬프트로 확인 →",
+"nextId": "dp-14-run"
+}
 }
 ]
 },
@@ -5728,6 +6186,7 @@ window.CUSTOM_DATA = [
 "k": "요청",
 "v": [
 [
+"/depart-quality-8d로 ",
 {
 "f": "고객·품목 · 예: 고객사 클레임",
 "d": "고객사 클레임"
@@ -5751,7 +6210,16 @@ window.CUSTOM_DATA = [
 "tip": "스킬 이름을 부르지 않아도 작동합니다. 이렇게 말해도 됩니다: “8D 써 줘” · “고객 클레임 대응 보고서 만들어 줘” · “불량 재발방지 대책 정리해 줘”",
 "notes": [
 "결과 끝에는 항상 '확인 필요' 목록이 붙습니다. 자료에 없는 숫자·이름·날짜는 만들지 않으니, 목록을 보고 빠진 자료를 채워 다시 요청하세요."
-]
+],
+"skill": {
+"use": "depart-quality-8d",
+"why": "품질(관리) 부서 업무 스킬",
+"next": "결과를 지난 결과와 비교해 보고할 때는 성과 리뷰 →",
+"nextId": "dp-15-review",
+"noneLabel": "스킬이 없다면",
+"none": "설치할 수 없으면 이 부서 스킬을 먼저 직접 만드세요 →",
+"noneId": "dp-15-make"
+}
 },
 {
 "id": "dp-15-param",
@@ -5778,6 +6246,7 @@ window.CUSTOM_DATA = [
 "k": "요청",
 "v": [
 [
+"/depart-quality-8d로 ",
 {
 "f": "고객·품목 · 예: 고객사 클레임",
 "d": "고객사 클레임"
@@ -5842,7 +6311,16 @@ window.CUSTOM_DATA = [
 ]
 }
 ],
-"tip": "매개변수 기본값은 depart-quality-8d 스킬의 SKILL.md 맨 앞 표와 같습니다."
+"tip": "매개변수 기본값은 depart-quality-8d 스킬의 SKILL.md 맨 앞 표와 같습니다.",
+"skill": {
+"use": "depart-quality-8d",
+"why": "품질(관리) 부서 업무 스킬",
+"next": "결과를 지난 결과와 비교해 보고할 때는 성과 리뷰 →",
+"nextId": "dp-15-review",
+"noneLabel": "스킬이 없다면",
+"none": "설치할 수 없으면 이 부서 스킬을 먼저 직접 만드세요 →",
+"noneId": "dp-15-make"
+}
 },
 {
 "id": "dp-15-review",
@@ -5869,7 +6347,7 @@ window.CUSTOM_DATA = [
 "k": "요청",
 "v": [
 [
-"이번 ",
+"/koreport-skill로 이번 ",
 {
 "f": "결과 · 예: 12월",
 "d": "이번 달"
@@ -5943,7 +6421,14 @@ window.CUSTOM_DATA = [
 }
 ],
 "append": "common",
-"tip": "지난 결과 파일이 없으면 이번 결과만으로 지표 정의와 다음 조치까지만 만듭니다."
+"tip": "지난 결과 파일이 없으면 이번 결과만으로 지표 정의와 다음 조치까지만 만듭니다.",
+"skill": {
+"use": "koreport-skill",
+"why": "성과 리뷰 장표",
+"next": "리뷰 문안을 결재 전에 다듬을 때는 /koreport-revise",
+"noneLabel": "스킬이 없다면",
+"none": "요청 줄에서 ‘/koreport-skill로’만 지우고 쓰세요."
+}
 },
 {
 "id": "dp-15-make",
@@ -6098,7 +6583,13 @@ window.CUSTOM_DATA = [
 }
 ],
 "append": "common",
-"tip": "이미 저장소의 스킬을 설치했다면 이 프롬프트는 필요 없습니다. 스킬을 설치할 수 없거나, 우리 회사 방식에 맞춘 스킬을 새로 만들 때 씁니다."
+"tip": "이미 저장소의 스킬을 설치했다면 이 프롬프트는 필요 없습니다. 스킬을 설치할 수 없거나, 우리 회사 방식에 맞춘 스킬을 새로 만들 때 씁니다.",
+"skill": {
+"use": "없음",
+"why": "이 프롬프트로 스킬을 새로 만듭니다",
+"next": "만든 스킬은 새 채팅에서 바로 요청 프롬프트로 확인 →",
+"nextId": "dp-15-run"
+}
 }
 ]
 },
@@ -6134,6 +6625,7 @@ window.CUSTOM_DATA = [
 "k": "요청",
 "v": [
 [
+"/depart-maint-history로 ",
 {
 "f": "기간 · 예: 최근 6개월",
 "d": "최근 6개월"
@@ -6157,7 +6649,16 @@ window.CUSTOM_DATA = [
 "tip": "스킬 이름을 부르지 않아도 작동합니다. 이렇게 말해도 됩니다: “설비 고장 이력 분석해 줘” · “MTBF MTTR 뽑아 줘” · “예방정비 계획 세워 줘”",
 "notes": [
 "결과 끝에는 항상 '확인 필요' 목록이 붙습니다. 자료에 없는 숫자·이름·날짜는 만들지 않으니, 목록을 보고 빠진 자료를 채워 다시 요청하세요."
-]
+],
+"skill": {
+"use": "depart-maint-history",
+"why": "기계정비 부서 업무 스킬",
+"next": "결과를 지난 결과와 비교해 보고할 때는 성과 리뷰 →",
+"nextId": "dp-16-review",
+"noneLabel": "스킬이 없다면",
+"none": "설치할 수 없으면 이 부서 스킬을 먼저 직접 만드세요 →",
+"noneId": "dp-16-make"
+}
 },
 {
 "id": "dp-16-param",
@@ -6184,6 +6685,7 @@ window.CUSTOM_DATA = [
 "k": "요청",
 "v": [
 [
+"/depart-maint-history로 ",
 {
 "f": "기간 · 예: 최근 6개월",
 "d": "최근 6개월"
@@ -6241,7 +6743,16 @@ window.CUSTOM_DATA = [
 ]
 }
 ],
-"tip": "매개변수 기본값은 depart-maint-history 스킬의 SKILL.md 맨 앞 표와 같습니다."
+"tip": "매개변수 기본값은 depart-maint-history 스킬의 SKILL.md 맨 앞 표와 같습니다.",
+"skill": {
+"use": "depart-maint-history",
+"why": "기계정비 부서 업무 스킬",
+"next": "결과를 지난 결과와 비교해 보고할 때는 성과 리뷰 →",
+"nextId": "dp-16-review",
+"noneLabel": "스킬이 없다면",
+"none": "설치할 수 없으면 이 부서 스킬을 먼저 직접 만드세요 →",
+"noneId": "dp-16-make"
+}
 },
 {
 "id": "dp-16-review",
@@ -6268,7 +6779,7 @@ window.CUSTOM_DATA = [
 "k": "요청",
 "v": [
 [
-"이번 ",
+"/koreport-skill로 이번 ",
 {
 "f": "결과 · 예: 12월",
 "d": "이번 달"
@@ -6342,7 +6853,14 @@ window.CUSTOM_DATA = [
 }
 ],
 "append": "common",
-"tip": "지난 결과 파일이 없으면 이번 결과만으로 지표 정의와 다음 조치까지만 만듭니다."
+"tip": "지난 결과 파일이 없으면 이번 결과만으로 지표 정의와 다음 조치까지만 만듭니다.",
+"skill": {
+"use": "koreport-skill",
+"why": "성과 리뷰 장표",
+"next": "리뷰 문안을 결재 전에 다듬을 때는 /koreport-revise",
+"noneLabel": "스킬이 없다면",
+"none": "요청 줄에서 ‘/koreport-skill로’만 지우고 쓰세요."
+}
 },
 {
 "id": "dp-16-make",
@@ -6518,7 +7036,13 @@ window.CUSTOM_DATA = [
 }
 ],
 "append": "common",
-"tip": "이미 저장소의 스킬을 설치했다면 이 프롬프트는 필요 없습니다. 스킬을 설치할 수 없거나, 우리 회사 방식에 맞춘 스킬을 새로 만들 때 씁니다."
+"tip": "이미 저장소의 스킬을 설치했다면 이 프롬프트는 필요 없습니다. 스킬을 설치할 수 없거나, 우리 회사 방식에 맞춘 스킬을 새로 만들 때 씁니다.",
+"skill": {
+"use": "없음",
+"why": "이 프롬프트로 스킬을 새로 만듭니다",
+"next": "만든 스킬은 새 채팅에서 바로 요청 프롬프트로 확인 →",
+"nextId": "dp-16-run"
+}
 }
 ]
 },
@@ -6554,6 +7078,7 @@ window.CUSTOM_DATA = [
 "k": "요청",
 "v": [
 [
+"/depart-elec-inspection로 ",
 {
 "f": "범위 · 예: 이번 분기",
 "d": "이번 분기"
@@ -6577,7 +7102,16 @@ window.CUSTOM_DATA = [
 "tip": "스킬 이름을 부르지 않아도 작동합니다. 이렇게 말해도 됩니다: “전기 점검 결과 정리해 줘” · “절연저항 추이 봐 줘” · “PLC 백업 누락 확인해 줘”",
 "notes": [
 "결과 끝에는 항상 '확인 필요' 목록이 붙습니다. 자료에 없는 숫자·이름·날짜는 만들지 않으니, 목록을 보고 빠진 자료를 채워 다시 요청하세요."
-]
+],
+"skill": {
+"use": "depart-elec-inspection",
+"why": "전기정비 부서 업무 스킬",
+"next": "결과를 지난 결과와 비교해 보고할 때는 성과 리뷰 →",
+"nextId": "dp-17-review",
+"noneLabel": "스킬이 없다면",
+"none": "설치할 수 없으면 이 부서 스킬을 먼저 직접 만드세요 →",
+"noneId": "dp-17-make"
+}
 },
 {
 "id": "dp-17-param",
@@ -6604,6 +7138,7 @@ window.CUSTOM_DATA = [
 "k": "요청",
 "v": [
 [
+"/depart-elec-inspection로 ",
 {
 "f": "범위 · 예: 이번 분기",
 "d": "이번 분기"
@@ -6668,7 +7203,16 @@ window.CUSTOM_DATA = [
 ]
 }
 ],
-"tip": "매개변수 기본값은 depart-elec-inspection 스킬의 SKILL.md 맨 앞 표와 같습니다."
+"tip": "매개변수 기본값은 depart-elec-inspection 스킬의 SKILL.md 맨 앞 표와 같습니다.",
+"skill": {
+"use": "depart-elec-inspection",
+"why": "전기정비 부서 업무 스킬",
+"next": "결과를 지난 결과와 비교해 보고할 때는 성과 리뷰 →",
+"nextId": "dp-17-review",
+"noneLabel": "스킬이 없다면",
+"none": "설치할 수 없으면 이 부서 스킬을 먼저 직접 만드세요 →",
+"noneId": "dp-17-make"
+}
 },
 {
 "id": "dp-17-review",
@@ -6695,7 +7239,7 @@ window.CUSTOM_DATA = [
 "k": "요청",
 "v": [
 [
-"이번 ",
+"/koreport-skill로 이번 ",
 {
 "f": "결과 · 예: 12월",
 "d": "이번 달"
@@ -6769,7 +7313,14 @@ window.CUSTOM_DATA = [
 }
 ],
 "append": "common",
-"tip": "지난 결과 파일이 없으면 이번 결과만으로 지표 정의와 다음 조치까지만 만듭니다."
+"tip": "지난 결과 파일이 없으면 이번 결과만으로 지표 정의와 다음 조치까지만 만듭니다.",
+"skill": {
+"use": "koreport-skill",
+"why": "성과 리뷰 장표",
+"next": "리뷰 문안을 결재 전에 다듬을 때는 /koreport-revise",
+"noneLabel": "스킬이 없다면",
+"none": "요청 줄에서 ‘/koreport-skill로’만 지우고 쓰세요."
+}
 },
 {
 "id": "dp-17-make",
@@ -6947,7 +7498,13 @@ window.CUSTOM_DATA = [
 }
 ],
 "append": "common",
-"tip": "이미 저장소의 스킬을 설치했다면 이 프롬프트는 필요 없습니다. 스킬을 설치할 수 없거나, 우리 회사 방식에 맞춘 스킬을 새로 만들 때 씁니다."
+"tip": "이미 저장소의 스킬을 설치했다면 이 프롬프트는 필요 없습니다. 스킬을 설치할 수 없거나, 우리 회사 방식에 맞춘 스킬을 새로 만들 때 씁니다.",
+"skill": {
+"use": "없음",
+"why": "이 프롬프트로 스킬을 새로 만듭니다",
+"next": "만든 스킬은 새 채팅에서 바로 요청 프롬프트로 확인 →",
+"nextId": "dp-17-run"
+}
 }
 ]
 },
@@ -6983,6 +7540,7 @@ window.CUSTOM_DATA = [
 "k": "요청",
 "v": [
 [
+"/depart-admin-schedule로 ",
 {
 "f": "대상 · 예: 대표님",
 "d": "대표님"
@@ -7011,7 +7569,16 @@ window.CUSTOM_DATA = [
 "tip": "스킬 이름을 부르지 않아도 작동합니다. 이렇게 말해도 됩니다: “대표님 다음 주 일정 정리해 줘” · “일정 요청 메일 모아서 일정표 만들어 줘” · “일정 겹치는 거 찾아 줘”",
 "notes": [
 "결과 끝에는 항상 '확인 필요' 목록이 붙습니다. 자료에 없는 숫자·이름·날짜는 만들지 않으니, 목록을 보고 빠진 자료를 채워 다시 요청하세요."
-]
+],
+"skill": {
+"use": "depart-admin-schedule",
+"why": "행정·비서 부서 업무 스킬",
+"next": "결과를 지난 결과와 비교해 보고할 때는 성과 리뷰 →",
+"nextId": "dp-18-review",
+"noneLabel": "스킬이 없다면",
+"none": "설치할 수 없으면 이 부서 스킬을 먼저 직접 만드세요 →",
+"noneId": "dp-18-make"
+}
 },
 {
 "id": "dp-18-param",
@@ -7038,6 +7605,7 @@ window.CUSTOM_DATA = [
 "k": "요청",
 "v": [
 [
+"/depart-admin-schedule로 ",
 {
 "f": "대상 · 예: 대표님",
 "d": "대표님"
@@ -7100,7 +7668,16 @@ window.CUSTOM_DATA = [
 ]
 }
 ],
-"tip": "매개변수 기본값은 depart-admin-schedule 스킬의 SKILL.md 맨 앞 표와 같습니다."
+"tip": "매개변수 기본값은 depart-admin-schedule 스킬의 SKILL.md 맨 앞 표와 같습니다.",
+"skill": {
+"use": "depart-admin-schedule",
+"why": "행정·비서 부서 업무 스킬",
+"next": "결과를 지난 결과와 비교해 보고할 때는 성과 리뷰 →",
+"nextId": "dp-18-review",
+"noneLabel": "스킬이 없다면",
+"none": "설치할 수 없으면 이 부서 스킬을 먼저 직접 만드세요 →",
+"noneId": "dp-18-make"
+}
 },
 {
 "id": "dp-18-review",
@@ -7127,7 +7704,7 @@ window.CUSTOM_DATA = [
 "k": "요청",
 "v": [
 [
-"이번 ",
+"/koreport-skill로 이번 ",
 {
 "f": "결과 · 예: 12월",
 "d": "이번 달"
@@ -7201,7 +7778,14 @@ window.CUSTOM_DATA = [
 }
 ],
 "append": "common",
-"tip": "지난 결과 파일이 없으면 이번 결과만으로 지표 정의와 다음 조치까지만 만듭니다."
+"tip": "지난 결과 파일이 없으면 이번 결과만으로 지표 정의와 다음 조치까지만 만듭니다.",
+"skill": {
+"use": "koreport-skill",
+"why": "성과 리뷰 장표",
+"next": "리뷰 문안을 결재 전에 다듬을 때는 /koreport-revise",
+"noneLabel": "스킬이 없다면",
+"none": "요청 줄에서 ‘/koreport-skill로’만 지우고 쓰세요."
+}
 },
 {
 "id": "dp-18-make",
@@ -7340,7 +7924,13 @@ window.CUSTOM_DATA = [
 }
 ],
 "append": "common",
-"tip": "이미 저장소의 스킬을 설치했다면 이 프롬프트는 필요 없습니다. 스킬을 설치할 수 없거나, 우리 회사 방식에 맞춘 스킬을 새로 만들 때 씁니다."
+"tip": "이미 저장소의 스킬을 설치했다면 이 프롬프트는 필요 없습니다. 스킬을 설치할 수 없거나, 우리 회사 방식에 맞춘 스킬을 새로 만들 때 씁니다.",
+"skill": {
+"use": "없음",
+"why": "이 프롬프트로 스킬을 새로 만듭니다",
+"next": "만든 스킬은 새 채팅에서 바로 요청 프롬프트로 확인 →",
+"nextId": "dp-18-run"
+}
 }
 ]
 },
@@ -7376,6 +7966,7 @@ window.CUSTOM_DATA = [
 "k": "요청",
 "v": [
 [
+"/depart-marketing-receivable로 ",
 {
 "f": "기간 · 예: 11월",
 "d": "11월"
@@ -7399,7 +7990,16 @@ window.CUSTOM_DATA = [
 "tip": "스킬 이름을 부르지 않아도 작동합니다. 이렇게 말해도 됩니다: “계약 이행 현황 정리해 줘” · “미수금 연체 뽑아 줘” · “월 매출 마감 보고 만들어 줘”",
 "notes": [
 "결과 끝에는 항상 '확인 필요' 목록이 붙습니다. 자료에 없는 숫자·이름·날짜는 만들지 않으니, 목록을 보고 빠진 자료를 채워 다시 요청하세요."
-]
+],
+"skill": {
+"use": "depart-marketing-receivable",
+"why": "마케팅 부서 업무 스킬",
+"next": "결과를 지난 결과와 비교해 보고할 때는 성과 리뷰 →",
+"nextId": "dp-19-review",
+"noneLabel": "스킬이 없다면",
+"none": "설치할 수 없으면 이 부서 스킬을 먼저 직접 만드세요 →",
+"noneId": "dp-19-make"
+}
 },
 {
 "id": "dp-19-param",
@@ -7426,6 +8026,7 @@ window.CUSTOM_DATA = [
 "k": "요청",
 "v": [
 [
+"/depart-marketing-receivable로 ",
 {
 "f": "기간 · 예: 11월",
 "d": "11월"
@@ -7483,7 +8084,16 @@ window.CUSTOM_DATA = [
 ]
 }
 ],
-"tip": "매개변수 기본값은 depart-marketing-receivable 스킬의 SKILL.md 맨 앞 표와 같습니다."
+"tip": "매개변수 기본값은 depart-marketing-receivable 스킬의 SKILL.md 맨 앞 표와 같습니다.",
+"skill": {
+"use": "depart-marketing-receivable",
+"why": "마케팅 부서 업무 스킬",
+"next": "결과를 지난 결과와 비교해 보고할 때는 성과 리뷰 →",
+"nextId": "dp-19-review",
+"noneLabel": "스킬이 없다면",
+"none": "설치할 수 없으면 이 부서 스킬을 먼저 직접 만드세요 →",
+"noneId": "dp-19-make"
+}
 },
 {
 "id": "dp-19-review",
@@ -7510,7 +8120,7 @@ window.CUSTOM_DATA = [
 "k": "요청",
 "v": [
 [
-"이번 ",
+"/koreport-skill로 이번 ",
 {
 "f": "결과 · 예: 12월",
 "d": "이번 달"
@@ -7584,7 +8194,14 @@ window.CUSTOM_DATA = [
 }
 ],
 "append": "common",
-"tip": "지난 결과 파일이 없으면 이번 결과만으로 지표 정의와 다음 조치까지만 만듭니다."
+"tip": "지난 결과 파일이 없으면 이번 결과만으로 지표 정의와 다음 조치까지만 만듭니다.",
+"skill": {
+"use": "koreport-skill",
+"why": "성과 리뷰 장표",
+"next": "리뷰 문안을 결재 전에 다듬을 때는 /koreport-revise",
+"noneLabel": "스킬이 없다면",
+"none": "요청 줄에서 ‘/koreport-skill로’만 지우고 쓰세요."
+}
 },
 {
 "id": "dp-19-make",
@@ -7764,7 +8381,13 @@ window.CUSTOM_DATA = [
 }
 ],
 "append": "common",
-"tip": "이미 저장소의 스킬을 설치했다면 이 프롬프트는 필요 없습니다. 스킬을 설치할 수 없거나, 우리 회사 방식에 맞춘 스킬을 새로 만들 때 씁니다."
+"tip": "이미 저장소의 스킬을 설치했다면 이 프롬프트는 필요 없습니다. 스킬을 설치할 수 없거나, 우리 회사 방식에 맞춘 스킬을 새로 만들 때 씁니다.",
+"skill": {
+"use": "없음",
+"why": "이 프롬프트로 스킬을 새로 만듭니다",
+"next": "만든 스킬은 새 채팅에서 바로 요청 프롬프트로 확인 →",
+"nextId": "dp-19-run"
+}
 }
 ]
 },
@@ -7800,6 +8423,7 @@ window.CUSTOM_DATA = [
 "k": "요청",
 "v": [
 [
+"/depart-it-access-review로 ",
 {
 "f": "범위 · 예: 4분기",
 "d": "4분기"
@@ -7823,7 +8447,16 @@ window.CUSTOM_DATA = [
 "tip": "스킬 이름을 부르지 않아도 작동합니다. 이렇게 말해도 됩니다: “계정 권한 점검해 줘” · “퇴사자 계정 남은 거 찾아 줘” · “분기 접근권한 점검 결과 정리해 줘”",
 "notes": [
 "결과 끝에는 항상 '확인 필요' 목록이 붙습니다. 자료에 없는 숫자·이름·날짜는 만들지 않으니, 목록을 보고 빠진 자료를 채워 다시 요청하세요."
-]
+],
+"skill": {
+"use": "depart-it-access-review",
+"why": "보안IT 부서 업무 스킬",
+"next": "결과를 지난 결과와 비교해 보고할 때는 성과 리뷰 →",
+"nextId": "dp-20-review",
+"noneLabel": "스킬이 없다면",
+"none": "설치할 수 없으면 이 부서 스킬을 먼저 직접 만드세요 →",
+"noneId": "dp-20-make"
+}
 },
 {
 "id": "dp-20-param",
@@ -7850,6 +8483,7 @@ window.CUSTOM_DATA = [
 "k": "요청",
 "v": [
 [
+"/depart-it-access-review로 ",
 {
 "f": "범위 · 예: 4분기",
 "d": "4분기"
@@ -7914,7 +8548,16 @@ window.CUSTOM_DATA = [
 ]
 }
 ],
-"tip": "매개변수 기본값은 depart-it-access-review 스킬의 SKILL.md 맨 앞 표와 같습니다."
+"tip": "매개변수 기본값은 depart-it-access-review 스킬의 SKILL.md 맨 앞 표와 같습니다.",
+"skill": {
+"use": "depart-it-access-review",
+"why": "보안IT 부서 업무 스킬",
+"next": "결과를 지난 결과와 비교해 보고할 때는 성과 리뷰 →",
+"nextId": "dp-20-review",
+"noneLabel": "스킬이 없다면",
+"none": "설치할 수 없으면 이 부서 스킬을 먼저 직접 만드세요 →",
+"noneId": "dp-20-make"
+}
 },
 {
 "id": "dp-20-review",
@@ -7941,7 +8584,7 @@ window.CUSTOM_DATA = [
 "k": "요청",
 "v": [
 [
-"이번 ",
+"/koreport-skill로 이번 ",
 {
 "f": "결과 · 예: 12월",
 "d": "이번 달"
@@ -8015,7 +8658,14 @@ window.CUSTOM_DATA = [
 }
 ],
 "append": "common",
-"tip": "지난 결과 파일이 없으면 이번 결과만으로 지표 정의와 다음 조치까지만 만듭니다."
+"tip": "지난 결과 파일이 없으면 이번 결과만으로 지표 정의와 다음 조치까지만 만듭니다.",
+"skill": {
+"use": "koreport-skill",
+"why": "성과 리뷰 장표",
+"next": "리뷰 문안을 결재 전에 다듬을 때는 /koreport-revise",
+"noneLabel": "스킬이 없다면",
+"none": "요청 줄에서 ‘/koreport-skill로’만 지우고 쓰세요."
+}
 },
 {
 "id": "dp-20-make",
@@ -8168,12 +8818,18 @@ window.CUSTOM_DATA = [
 }
 ],
 "append": "common",
-"tip": "이미 저장소의 스킬을 설치했다면 이 프롬프트는 필요 없습니다. 스킬을 설치할 수 없거나, 우리 회사 방식에 맞춘 스킬을 새로 만들 때 씁니다."
+"tip": "이미 저장소의 스킬을 설치했다면 이 프롬프트는 필요 없습니다. 스킬을 설치할 수 없거나, 우리 회사 방식에 맞춘 스킬을 새로 만들 때 씁니다.",
+"skill": {
+"use": "없음",
+"why": "이 프롬프트로 스킬을 새로 만듭니다",
+"next": "만든 스킬은 새 채팅에서 바로 요청 프롬프트로 확인 →",
+"nextId": "dp-20-run"
+}
 }
 ]
 }
 ],
-"common": "만든 스킬은 이번 첨부 파일 전용이 아니다. 같은 부서가 나중에 올리는 파일에도 쓴다.\n\n1. 자료에 있는 숫자·이름·날짜만 쓴다. 없으면 \"확인 필요\"와 이유를 한 줄로 남긴다.\n   \"확인 필요\"를 어디에 적는지는 9번을 따른다.\n2. 원본 시트·원본 메일은 수정하지 않는다. 결과는 새 시트 또는 새 파일이다.\n3. 엑셀 계산은 수식으로 넣는다. 결과 첫 행에 기준일과 출처(시트 이름 또는 메일 제목)를 적는다.\n4. 다음 파일에서도 돌아가게\n   - 시트 이름, 열 순서, 머리글 철자가 달라도 열의 뜻으로 찾는다.\n     스킬에는 뜻과 머리글 별칭만 적고, 이번 파일의 품번·업체·사람·금액은 적지 않는다.\n   - 기준일, 한도, 가중치, 리드타임, 등급 문구, 배분 순위가 파일 안에 있으면\n     그 문구가 이 프롬프트의 기본값보다 우선이다.\n   - 같은 항목이면 메일 본문이든 표든 처리한다. 확장자가 다르다고 멈추지 않는다.\n   - 필요한 열을 찾을 수 없으면 그 계산만 멈추고 확인 필요에 적는다.\n     이름이 비슷한 다른 열로 대신 계산하지 않는다.\n   - 판단에 쓰는 숫자(한도, 주수, 가중치, 기한)는 스킬 맨 앞에 매개변수로 모아,\n     그 값만 바꿔도 규칙 문장을 다시 쓰지 않게 한다.\n5. 문장 규칙 (koreport-revise 문장 기준과 같다)\n   대상은 제목, 헤드라인, 보고 문장, 메일, 채팅 요약이다. 표의 숫자를 문장으로 다시 풀어 쓰지 않는다.\n   - 제목과 헤드라인을 나눈다.\n     제목은 범위다. \"대상 + 테마 + 단계\"로 구체적으로 쓴다(예: \"○○년 하반기 매출 실적과 ○○년 사업방향\").\n     헤드라인(맨 윗줄 한 문장)은 결론이다. 자료에 있는 비교 기준, 차이, 원인을 한 문장에 넣는다.\n     패턴: \"○○ 영향으로 매출 달성률 ○%, 계획 대비 ○억 차이\" — 수치는 그 파일에서 읽는다.\n     \"실적 요약\" \"점검 결과\" \"분석 보고\"처럼 범위도 결론도 없는 말만으로 제목·헤드라인을 쓰지 않는다.\n     다른 회사·다른 달 보고서에 그대로 써도 말이 되는 헤드라인이면 다시 쓴다.\n   - 이슈 다음 줄은 조치다. 누가, 언제까지, 무엇을.\n     기한이 자료에 없으면 확인 필요로 두고(장표에서는 9번), \"검토\" \"논의\" \"고려\" \"모니터링\"으로 끝내지 않는다.\n   - 한 줄에 메시지 하나. 보고 문장은 개조식 명사형으로 끝낸다(~필요, ~요청, ~완료, 수치).\n     \"~함\" \"~점검함\" 같은 음슴체를 잇지 않고, 한 문서의 같은 계층 안에서 종결을 하나로 맞춘다.\n   - 저조·미흡·양호·다소·상당히·크게 같은 느낌어는 쓰지 않는다. 수치·원인으로 바꾸거나 그 줄을 뺀다.\n   - %와 %p를 구분한다. 계획 대비와 전년 대비를 한 비교에 넣지 않는다. 같은 기준끼리만 비교한다.\n   - 완료·확정·계획·전망 같은 상태를 구분해 쓴다. 확정 전 수치를 확정처럼 쓰지 않는다.\n   - 한 번 쓴 말은 다시 쓰지 않는다. 제목·헤드라인·본문·☞·채팅 요약이 같은 말이면 아래쪽을 지운다.\n     표에 둔 수치는 본문에서 해석(가장 큼·작음, 기준 대비)만 쓴다.\n   - 회사 소개, 자료 설명, \"바쁘신 와중에\", 말줄임(…)은 쓰지 않는다.\n   - 메일은 koreport 업무 이메일 규칙을 따른다.\n     제목: [요청]·[보고] 같은 말머리 + 키워드 + (회신 기한). 기한이 자료에 없으면 기한을 만들지 않는다.\n     본문: 인사·발신자 한 줄 다음 첫 문장이 상대가 할 일이다. 품목·수량·기한, 또는 고칠 서류와 회신일이다.\n     메일 문장은 존댓말 서술식으로 쓰고, 개조식 명사형과 한 덩어리 안에서 섞지 않는다.\n6. 규칙으로 갈리지 않는 건은 위반이나 추천으로 단정하지 않고 확인 필요로 둔다.\n7. 결과 끝에 확인 필요 목록을 둔다. 본문에 이미 나온 항목도 여기 모은다.\n8. 장표·문서 서식 (koreport-skill 회사 양식과 같다)\n   - PPT·장표는 koreport-skill이 설치돼 있으면 그 스킬로 회사 양식(가로 row, 세로 col A4)에 그린다.\n     방향과 장 수는 각 스킬의 SKILL.md에 정한 값을 넘긴다. finalize_pptx.py --check 통과본만 전달한다.\n   - 보고 문서의 기호: ❍ 묶음 문장 → ▪ 줄 → - 하위 줄, 참고 ※, 시사점 ☞.\n     묶음 문장 아래는 그 문장의 키워드만 푼다. 키워드에 없는 논점은 별도 ❍로 나눈다.\n   - 결론을 장 맨 아래 따옴표 문장(\"…\")이나 각주(*, ※)로 쓰지 않는다. 결론은 해당 묶음 아래 ☞ 한 줄.\n   - 표(PPT·워드·엑셀 결과 시트 공통): 머리 행은 색 #E0E0E0, 가운데 정렬.\n     본문은 모든 열에서 글 왼쪽, 숫자 오른쪽. 선 색 #A6A6A6(PPT·워드는 바깥 1pt, 안쪽 0.25pt).\n     표를 박스로 감싸지 않는다. 표 위 제목은 단위·기준일처럼 표에 없는 정보가 있을 때만 【 제목 】 글자로.\n   - 엑셀의 상태 색(부족 빨강, 상승 파랑 등)은 판정 표시이므로 각 스킬의 SKILL.md에 정한 대로 둔다.\n9. \"확인 필요\"를 적는 곳\n   - 엑셀 판정 칸, 실무 문서(발주·회신·요청 메일, 개선요청서)의 담당·기한 칸에는 \"확인 필요\"를 그대로 적는다.\n   - PPT·원페이지 같은 장표 본문에는 \"확인 필요\" \"해당 없음\" \"TBD\" 같은 작성 메모를 쓰지 않는다.\n     내용이 없으면 그 줄·칸을 빼고, 결과 끝 확인 필요 목록(7번)에만 적는다.\n     자료가 미확정이라고 밝힌 수치는 빼지 말고 상태와 함께 쓴다(예: \"전망 90% 전후, 특근 확정 전\").\n10. 다른 스킬과 겹치지 않게\n   - 작동 문구와 스킬 설명에 \"교정·첨삭·고쳐 줘·다듬어 줘·리뷰해 줘\"(koreport-revise 몫),\n     \"PPT로 만들어 줘·회사 양식으로 작성해 줘\"(koreport-skill 몫)를 넣지 않는다.\n   - 스킬 설명 끝에 한 줄을 둔다: \"보고서 문안 교정은 koreport-revise, 회사 양식 장표는 koreport-skill.\"\n   - 교정 보고서(진단 요약·구조 변경표·고친 곳 표)는 만들지 않는다. 결과 문장이 처음부터 5번을 지키게 쓴다.\n11. 지표를 쓸 때\n   - 지표마다 정의를 한 줄로 둔다: 산식, 데이터 출처(시트 이름·메일 제목), 기준일.\n     결과 시트 첫 행이나 표 바로 아래에 쓴다. 파일에 산식이 있으면 그 산식을 쓴다.\n   - 지표의 좋은 방향을 먼저 정한다. 낮을수록 좋은 지표(불량률·재고주수·결품·사고·위반 건수)에\n     \"실적 ÷ 목표\"를 달성률로 쓰지 않는다. 파일에 산식이 없으면 목표 대비 차이만 쓰고,\n     좋음·나쁨 색도 방향에 맞춘다.\n   - 같은 지표의 값이 3개 기간 이상 있으면 한 번의 비교로 끝내지 않는다.\n     추이(연속 상승·하락 기간 수, 기간 중 최고·최저 대비)를 한 줄로 쓴다. 2개 기간뿐이면 그 비교만 쓴다.\n   - 목표·기준값을 새로 제안할 때는 근거를 함께 쓴다(최근 N기간 평균, 기간 중 최고치, 평균 증감 폭).\n     근거로 계산할 수 없는 목표 숫자는 만들지 않는다.\n   - 미달·악화의 원인은 자료에 적힌 것만 쓰고, 내부 요인(우리 공정·발주·인력)과\n     외부 요인(고객·시장·환율·규제)을 나눈다. 원인이 자료에 없으면 확인 필요.\n   - 다음 조치 줄은 \"무엇을 + (시기)\"로 끝낸다(예: \"대체 공급처 견적 요청(○월 ○주)\").\n     시기는 자료에 있을 때만 적는다. 5번 \"이슈 다음 줄은 조치\"와 같은 규칙이다.\n12. 개인정보와 거래 공정\n   - 결과물(취합표·메일·요약·장표)에는 판단에 쓰는 정보만 옮긴다.\n     연락처·주민번호·계좌·건강·가족 같은 정보는 원본에 있어도 옮기지 않는다.\n   - 여러 사람에게 가는 메일은 받는 사람별로 나눠 쓴다. 다른 사람의 이름·점수·위반 내역을 한 메일에 섞지 않는다.\n   - 협력사에 보내는 메일·요청서에는 다른 협력사의 업체명·단가·점수를 적지 않는다.\n     요청 근거는 그 협력사의 자료와 우리 계산만 쓴다. 평균처럼 묶은 값은 쓸 수 있다.\n   - 협력사에 도면·공정 조건·원가 명세 같은 기술자료를 요구하는 문장은\n     계약서·파일에 근거 문구가 있을 때만 쓴다. 없으면 요구하지 않고 확인 필요에 적는다."
+"common": "만든 스킬은 이번 첨부 파일 전용이 아니다. 같은 부서가 나중에 올리는 파일에도 쓴다.\n\n1. 자료에 있는 숫자·이름·날짜만 쓴다. 없으면 \"확인 필요\"와 이유를 한 줄로 남긴다.\n   \"확인 필요\"를 어디에 적는지는 9번을 따른다.\n2. 원본 시트·원본 메일은 수정하지 않는다. 결과는 새 시트 또는 새 파일이다.\n3. 엑셀 계산은 수식으로 넣는다. 결과 첫 행에 기준일과 출처(시트 이름 또는 메일 제목)를 적는다.\n4. 다음 파일에서도 돌아가게\n   - 시트 이름, 열 순서, 머리글 철자가 달라도 열의 뜻으로 찾는다.\n     스킬에는 뜻과 머리글 별칭만 적고, 이번 파일의 품번·업체·사람·금액은 적지 않는다.\n   - 기준일, 한도, 가중치, 리드타임, 등급 문구, 배분 순위가 파일 안에 있으면\n     그 문구가 이 프롬프트의 기본값보다 우선이다.\n   - 같은 항목이면 메일 본문이든 표든 처리한다. 확장자가 다르다고 멈추지 않는다.\n   - 필요한 열을 찾을 수 없으면 그 계산만 멈추고 확인 필요에 적는다.\n     이름이 비슷한 다른 열로 대신 계산하지 않는다.\n   - 판단에 쓰는 숫자(한도, 주수, 가중치, 기한)는 스킬 맨 앞에 매개변수로 모아,\n     그 값만 바꿔도 규칙 문장을 다시 쓰지 않게 한다.\n5. 문장 규칙 (koreport-revise 문장 기준과 같다)\n   대상은 제목, 헤드라인, 보고 문장, 메일, 채팅 요약이다. 표의 숫자를 문장으로 다시 풀어 쓰지 않는다.\n   - 제목과 헤드라인을 나눈다.\n     제목은 범위다. \"대상 + 테마 + 단계\"로 구체적으로 쓴다(예: \"○○년 하반기 매출 실적과 ○○년 사업방향\").\n     헤드라인(맨 윗줄 한 문장)은 결론이다. 자료에 있는 비교 기준, 차이, 원인을 한 문장에 넣는다.\n     패턴: \"○○ 영향으로 매출 달성률 ○%, 계획 대비 ○억 차이\" — 수치는 그 파일에서 읽는다.\n     \"실적 요약\" \"점검 결과\" \"분석 보고\"처럼 범위도 결론도 없는 말만으로 제목·헤드라인을 쓰지 않는다.\n     다른 회사·다른 달 보고서에 그대로 써도 말이 되는 헤드라인이면 다시 쓴다.\n   - 이슈 다음 줄은 조치다. 누가, 언제까지, 무엇을.\n     기한이 자료에 없으면 확인 필요로 두고(장표에서는 9번), \"검토\" \"논의\" \"고려\" \"모니터링\"으로 끝내지 않는다.\n   - 한 줄에 메시지 하나. 보고 문장은 개조식 명사형으로 끝낸다(~필요, ~요청, ~완료, 수치).\n     \"~함\" \"~점검함\" 같은 음슴체를 잇지 않고, 한 문서의 같은 계층 안에서 종결을 하나로 맞춘다.\n   - 저조·미흡·양호·다소·상당히·크게 같은 느낌어는 쓰지 않는다. 수치·원인으로 바꾸거나 그 줄을 뺀다.\n   - %와 %p를 구분한다. 계획 대비와 전년 대비를 한 비교에 넣지 않는다. 같은 기준끼리만 비교한다.\n   - 완료·확정·계획·전망 같은 상태를 구분해 쓴다. 확정 전 수치를 확정처럼 쓰지 않는다.\n   - 한 번 쓴 말은 다시 쓰지 않는다. 제목·헤드라인·본문·☞·채팅 요약이 같은 말이면 아래쪽을 지운다.\n     표에 둔 수치는 본문에서 해석(가장 큼·작음, 기준 대비)만 쓴다.\n   - 회사 소개, 자료 설명, \"바쁘신 와중에\", 말줄임(…)은 쓰지 않는다.\n   - 메일은 koreport 업무 이메일 규칙을 따른다.\n     제목: [요청]·[보고] 같은 말머리 + 키워드 + (회신 기한). 기한이 자료에 없으면 기한을 만들지 않는다.\n     본문: 인사·발신자 한 줄 다음 첫 문장이 상대가 할 일이다. 품목·수량·기한, 또는 고칠 서류와 회신일이다.\n     메일 문장은 존댓말 서술식으로 쓰고, 개조식 명사형과 한 덩어리 안에서 섞지 않는다.\n6. 규칙으로 갈리지 않는 건은 위반이나 추천으로 단정하지 않고 확인 필요로 둔다.\n7. 결과 끝에 확인 필요 목록을 둔다. 본문에 이미 나온 항목도 여기 모은다.\n8. 장표·문서 서식 (koreport-skill 회사 양식과 같다)\n   - PPT·장표는 koreport-skill이 설치돼 있으면 그 스킬로 회사 양식(가로 row, 세로 col A4)에 그린다.\n     방향과 장 수는 각 스킬의 SKILL.md에 정한 값을 넘긴다. finalize_pptx.py --check 통과본만 전달한다.\n   - 보고 문서의 기호: ❍ 묶음 문장 → ▪ 줄 → - 하위 줄, 참고 ※, 시사점 ☞.\n     묶음 문장 아래는 그 문장의 키워드만 푼다. 키워드에 없는 논점은 별도 ❍로 나눈다.\n   - 결론을 장 맨 아래 따옴표 문장(\"…\")이나 각주(*, ※)로 쓰지 않는다. 결론은 해당 묶음 아래 ☞ 한 줄.\n   - 표(PPT·워드·엑셀 결과 시트 공통): 머리 행은 색 #E0E0E0, 가운데 정렬.\n     본문은 모든 열에서 글 왼쪽, 숫자 오른쪽. 선 색 #A6A6A6(PPT·워드는 바깥 1pt, 안쪽 0.25pt).\n     표를 박스로 감싸지 않는다. 표 위 제목은 단위·기준일처럼 표에 없는 정보가 있을 때만 【 제목 】 글자로.\n   - 엑셀의 상태 색(부족 빨강, 상승 파랑 등)은 판정 표시이므로 각 스킬의 SKILL.md에 정한 대로 둔다.\n9. \"확인 필요\"를 적는 곳\n   - 엑셀 판정 칸, 실무 문서(발주·회신·요청 메일, 개선요청서)의 담당·기한 칸에는 \"확인 필요\"를 그대로 적는다.\n   - PPT·원페이지 같은 장표 본문에는 \"확인 필요\" \"해당 없음\" \"TBD\" 같은 작성 메모를 쓰지 않는다.\n     내용이 없으면 그 줄·칸을 빼고, 결과 끝 확인 필요 목록(7번)에만 적는다.\n     자료가 미확정이라고 밝힌 수치는 빼지 말고 상태와 함께 쓴다(예: \"전망 90% 전후, 특근 확정 전\").\n10. 다른 스킬과 겹치지 않게\n   - 작동 문구와 스킬 설명에 \"교정·첨삭·고쳐 줘·다듬어 줘·리뷰해 줘\"(koreport-revise 몫),\n     \"PPT로 만들어 줘·회사 양식으로 작성해 줘\"(koreport-skill 몫)를 넣지 않는다.\n   - 스킬 설명 끝에 한 줄을 둔다: \"보고서 문안 교정은 koreport-revise, 회사 양식 장표는 koreport-skill.\"\n   - 교정 보고서(진단 요약·구조 변경표·고친 곳 표)는 만들지 않는다. 결과 문장이 처음부터 5번을 지키게 쓴다.\n11. 지표를 쓸 때\n   - 지표마다 정의를 한 줄로 둔다: 산식, 데이터 출처(시트 이름·메일 제목), 기준일.\n     결과 시트 첫 행이나 표 바로 아래에 쓴다. 파일에 산식이 있으면 그 산식을 쓴다.\n   - 지표의 좋은 방향을 먼저 정한다. 낮을수록 좋은 지표(불량률·재고주수·결품·사고·위반 건수)에\n     \"실적 ÷ 목표\"를 달성률로 쓰지 않는다. 파일에 산식이 없으면 목표 대비 차이만 쓰고,\n     좋음·나쁨 색도 방향에 맞춘다.\n   - 같은 지표의 값이 3개 기간 이상 있으면 한 번의 비교로 끝내지 않는다.\n     추이(연속 상승·하락 기간 수, 기간 중 최고·최저 대비)를 한 줄로 쓴다. 2개 기간뿐이면 그 비교만 쓴다.\n   - 지난 보고와 산식·기준(대상·기간·조건)이 달라졌으면, 값이 좋아졌어도 기준이 바뀐 사실을 지표 정의 줄에 쓴다.\n   - 목표·기준값을 새로 제안할 때는 근거를 함께 쓴다(최근 N기간 평균, 기간 중 최고치, 평균 증감 폭).\n     근거로 계산할 수 없는 목표 숫자는 만들지 않는다.\n   - 미달·악화의 원인은 자료에 적힌 것만 쓰고, 내부 요인(우리 공정·발주·인력)과\n     외부 요인(고객·시장·환율·규제)을 나눈다. 원인이 자료에 없으면 확인 필요.\n   - 다음 조치 줄은 \"무엇을 + (시기)\"로 끝낸다(예: \"대체 공급처 견적 요청(○월 ○주)\").\n     시기는 자료에 있을 때만 적는다. 5번 \"이슈 다음 줄은 조치\"와 같은 규칙이다.\n12. 개인정보와 거래 공정\n   - 결과물(취합표·메일·요약·장표)에는 판단에 쓰는 정보만 옮긴다.\n     연락처·주민번호·계좌·건강·가족 같은 정보는 원본에 있어도 옮기지 않는다.\n   - 여러 사람에게 가는 메일은 받는 사람별로 나눠 쓴다. 다른 사람의 이름·점수·위반 내역을 한 메일에 섞지 않는다.\n   - 협력사에 보내는 메일·요청서에는 다른 협력사의 업체명·단가·점수를 적지 않는다.\n     요청 근거는 그 협력사의 자료와 우리 계산만 쓴다. 평균처럼 묶은 값은 쓸 수 있다.\n   - 협력사에 도면·공정 조건·원가 명세 같은 기술자료를 요구하는 문장은\n     계약서·파일에 근거 문구가 있을 때만 쓴다. 없으면 요구하지 않고 확인 필요에 적는다.\n13. 전달 전 검증 — 점검하지 않은 것을 통과로 쓰지 않는다\n   - 행 보존: 결과 시트(점검결과·판정 시트)의 행 수와 금액·수량 합계가 원본과 같은지 맞춘다.\n     걸러 낸 행이 있으면 몇 행을 왜 뺐는지 결과 첫 행 아래에 한 줄로 쓴다. 말없이 빠진 행이 있으면 전달하지 않는다.\n   - 숫자 되짚기: 채팅 요약·메일·장표에 쓴 숫자마다 원본 셀이나 결과 시트의 수식 칸을 하나씩 짚어 같은지 본다.\n     원본에도 결과 시트에도 없는 숫자는 지우거나 산식을 함께 쓴다(1번).\n   - 미실시는 미실시로: 필요한 열·목록이 없어 돌리지 않은 검사(예: 출장 기록이 없어 출장비 중복 검사 생략)는\n     \"0건\"이나 \"이상 없음\"으로 쓰지 않는다. 결과에 \"미실시(이유)\"로 적고 확인 필요 목록(7번)에도 올린다.\n     수식을 넣었지만 계산 결과를 확인하지 못했으면 \"수식 입력, 값 확인 필요\"로 쓴다.\n   - 치명 오류(하나라도 있으면 전달하지 않고 고친다):\n     ① 자료에 없는 숫자·이름·날짜를 씀 ② 원본 시트·메일을 바꿈 ③ 규칙으로 갈리지 않는 건을 위반으로 단정\n     ④ 개인정보·다른 수신자·다른 협력사 정보를 결과물에 옮김 ⑤ 돌리지 않은 검사를 \"이상 없음\"으로 씀\n     ⑥ 말없이 빠지거나 중복된 행"
 },
 {
 "key": "child-center",
